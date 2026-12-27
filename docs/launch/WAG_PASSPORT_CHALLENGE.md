@@ -46,7 +46,7 @@ A post-execution receipt is stronger when it **binds directly to the authorizati
 | Property | QAT Aegis v0 / QAT preview today | Honest boundary |
 |---|---|---|
 | Bound trial → effect diff | Snapshot, confined trial copy, real file-content diff, before/after tree roots (SHA-256), effect facts (SHA-256 + BLAKE3), policy verdict, commit state | File contents only; metadata/xattrs/modes not effects; excluded paths invisible; trusted recorder |
-| Offline verification | `qat aegis verify` runs 14 named checks. `docs/aegis.html` (Lens, 40 checks recorded) recomputes Aegis demo-bundle roots/diff/policy/commit in WebCrypto and verifies the ledger in WASM. `docs/verify-receipt.html` is in tree and tested — 22 tests recorded (10 core/Node + 12 headless-browser; per [VERIFY_RECEIPT.md](../VERIFY_RECEIPT.md); core 10/10 re-run 2026-12-27, browser phase skipped here because Playwright is absent) — for signed `.qat-proof` and `qat.redacted-proof/1` (with original + pinned key; zero network after load). `qat-verify-wasm`/offline WASM is in tree. | Self-consistent unless the ledger key is pinned out of band; Lens integer cap ±2^53−1; **`verify-receipt` is not an Aegis effect-receipt/DPoP/chain verifier**; **`verify.steadywrk.app` is not hosted** (no live custom domain; do not claim one); neither browser page is an independent audit |
+| Offline verification | `qat aegis verify` runs 14 named checks. `docs/aegis.html` (Lens, 40 tests passing) recomputes Aegis demo-bundle roots/diff/policy/commit in WebCrypto and verifies the ledger in WASM. `docs/verify-receipt.html` is in tree and tested — **22 tests passing, including 12 headless-browser checks** (10 core/Node + 12 headless browser; per [VERIFY_RECEIPT.md](../VERIFY_RECEIPT.md), verified 2026-12-27) — for signed `.qat-proof` and `qat.redacted-proof/1` (with original + pinned key; zero network after load). `qat-verify-wasm`/offline WASM is in tree. | Self-consistent unless the ledger key is pinned out of band; Lens integer cap ±2^53−1; **`verify-receipt` is not an Aegis effect-receipt/DPoP/chain verifier**; **`verify.steadywrk.app` is not hosted** (no live custom domain; do not claim one); neither browser page is an independent audit |
 | Signed evidence / tamper-evidence | Ed25519 signatures over a BLAKE3/SHA-256 hash chain with parent-linked Merkle-DAG; receipt/tree/effect/verdict/commit bindings | Recorder/host trusted; no TEE, hardware attestation, PQC, DPoP or cross-call chain shipped; no external anchor/witness shipped |
 | Routed-call ledger (proxy/gate) | For calls routed through `qat proxy`/`wrap`, each `tools/call` decision (allow **and** deny) is a signed `observed` ledger node; raw arguments stored only as BLAKE3+SHA-256 digests; exit seals a verified session proof | Only QAT-mediated calls; unproxied tools and the agent's built-in shell are not covered; not a sandbox; no content-safety claim |
 | Selective disclosure | `qat proof redact` writes `qat.redacted-proof/1`: salted BLAKE3 per-field commitments with optional openings | **Unsigned, not encryption, not zero-knowledge**; a projection, not a substitute for the signed proof |
@@ -143,7 +143,7 @@ A post-execution evidence object that:
 
 ## QAT's object (to match or beat)
 
-- Aegis v0: trial copy, real file-content effect diff, policy on effects, commit/rollback, signed Sijill proof; native verifier (14 checks); Aegis Lens (40 tests recorded; live on fork Pages) and in-tree `docs/verify-receipt.html` (22 tests recorded; for `.qat-proof` and `qat.redacted-proof/1`, not Aegis effect receipts/DPoP/chains; not hosted; `verify.steadywrk.app` does not resolve); file effects only; trusted recorder; no TEE/PQC/DPoP/anchors; self-consistent unless the key is pinned; no independent audit.
+- Aegis v0: trial copy, real file-content effect diff, policy on effects, commit/rollback, signed Sijill proof; native verifier (14 checks); Aegis Lens (40 tests passing; live on fork Pages) and in-tree `docs/verify-receipt.html` (22 tests passing, including 12 headless-browser checks; for `.qat-proof` and `qat.redacted-proof/1`, not Aegis effect receipts/DPoP/chains; not hosted; `verify.steadywrk.app` does not resolve); file effects only; trusted recorder; no TEE/PQC/DPoP/anchors; self-consistent unless the key is pinned; no independent audit.
 - Proxy path: signed observed ledger nodes for routed `tools/call` decisions (allow and deny), BLAKE3+SHA-256 commitments, parent-linked Merkle-DAG, offline `qat proof verify` and `qat-verify-wasm`; `qat.redacted-proof/1` salted-commitment selective disclosure (unsigned, not encryption).
 - **Not implemented yet:** binding a WAG token hash or Agent Passport digest into the Aegis receipt. That is a spec requirement/prototype; this challenge is an invitation to build/compare, not a claim of superiority.
 
@@ -177,7 +177,7 @@ The challenge is an open, professional invitation to Anthropic, OpenAI, Okta and
 - Related work: SCITT RFC 9943/9942; `draft-noa-scitt-ai-agent-receipt-01` (issuer's account; explicitly no physical-effect claim); `draft-nelson-agent-delegation-receipts-15`; Agent Passport. QAT differentiates on recomputed observed effects under a bounded trial/commit transaction for mediated file effects.
 - Aegis v0 is file-content only; the recorder/host is trusted; no TEE/PQC/DPoP/anchors are shipped; verification is self-consistent unless the key is pinned.
 - The proxy ledger covers only QAT-mediated calls; no syscall/unproxied coverage; Aegis does not observe network/process effects.
-- Browser verification: Aegis Lens (40 tests recorded; live on fork Pages) and `docs/verify-receipt.html` (22 tests recorded; in tree, not hosted; for `.qat-proof`/`qat.redacted-proof/1`, not Aegis effect receipts/DPoP/chains; `verify.steadywrk.app` does not resolve). Neither is an independent audit.
+- Browser verification: Aegis Lens (40 tests passing; live on fork Pages) and `docs/verify-receipt.html` (22 tests passing, including 12 headless-browser checks; in tree, not hosted; for `.qat-proof`/`qat.redacted-proof/1`, not Aegis effect receipts/DPoP/chains; `verify.steadywrk.app` does not resolve). Neither is an independent audit.
 - Nothing is posted/tagged/emailed by this PR; publication requires owner accounts and authorisation.
 
 ## Test plan
@@ -218,7 +218,7 @@ The challenge is an open, professional invitation to Anthropic, OpenAI, Okta and
 - `qat.redacted-proof/1` is **unsigned, not encryption, not zero-knowledge**; optional openings; not a substitute for the signed proof.
 - No independent verifier, external audit, competitor benchmark, customer or revenue. Attack range and AEGIS-Bench v0 are self-run. No category-dominance claim.
 - **C1 (authorization-artifact binding) is not implemented in Aegis v0.** The requirement is a spec/prototype goal. That is why this is a challenge, not a victory lap.
-- Browser verification status: Aegis Lens (40 tests recorded; live on fork Pages) and `docs/verify-receipt.html` (22 tests recorded; in tree, **not hosted**; `verify.steadywrk.app` does not resolve; for signed `.qat-proof` and `qat.redacted-proof/1` — not Aegis effect receipts, DPoP or chains). Neither is an independent audit.
+- Browser verification status: Aegis Lens (40 tests passing; live on fork Pages) and `docs/verify-receipt.html` (22 tests passing, including 12 headless-browser checks; in tree, **not hosted**; `verify.steadywrk.app` does not resolve; for signed `.qat-proof` and `qat.redacted-proof/1` — not Aegis effect receipts, DPoP or chains). Neither is an independent audit.
 - Related work: SCITT RFC 9943/9942; NOA action receipts; Agent Delegation Receipts; Agent Passport. QAT is not first or only; the claim is recomputed effect evidence under a bounded trial/commit transaction for mediated file effects.
 
 ---
@@ -227,7 +227,7 @@ The challenge is an open, professional invitation to Anthropic, OpenAI, Okta and
 
 - [BATTLEFIELD.md](../BATTLEFIELD.md) — 2026-12-27 survey of WAG, Agent Passport, runtime controls, hosted audit and related receipt standards (with corrections welcome).
 - [research/14-bigcorp-battlefield.md](../../research/14-bigcorp-battlefield.md) — full survey, sources and launch-copy corrections.
-- [VERIFY_RECEIPT.md](../VERIFY_RECEIPT.md) — in-tree browser verifier for signed `.qat-proof` and `qat.redacted-proof/1`; 22-test suite; not hosted; not an audit.
+- [VERIFY_RECEIPT.md](../VERIFY_RECEIPT.md) — in-tree browser verifier for signed `.qat-proof` and `qat.redacted-proof/1`; 22 tests passing (including 12 headless-browser checks); not hosted; not an audit.
 - [AEGIS_CLAIMS.md](../AEGIS_CLAIMS.md) — claims, evidence and non-claims.
 - [AEGIS.md](../AEGIS.md) — trial/commit model, verifier checks, honest limits.
 - [QAT_PROOF_SPEC.md](../QAT_PROOF_SPEC.md) — `.qat-proof` (Sijill) format, canonicalisation, tamper model.
