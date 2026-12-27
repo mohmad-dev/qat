@@ -44,6 +44,10 @@ The QAT mark is an **eight-pointed star** with the wordmark **QAT | قَطّ**. 
 
 The star is not a crown and must never be used as one. It is a compass: eight directions, one discipline — **measure, record, prove, and admit what you cannot.**
 
+<p align="center"><img src="../assets/brand/qat-omega-emblem-1344x756.png" width="860" alt="Owner-supplied QAT omega emblem concept: metallic star with red light and a cyan blade, Arabic QAT at the centre" /></p>
+
+*Concept visual — an owner-supplied QAT omega emblem study. It is **not** the canonical eight-pointed brand mark, does not replace the existing logo or wordmark, and is **not** a claim of royal, government or institutional endorsement. It belongs in this heritage chapter as a concept, not on official seals or in copy implying recognition.*
+
 ### 1.3 Arabic and English are not a coat of paint
 
 QAT is written in English and Arabic because the work is for the world and the place at the same time. The wordmark is Arabic-first; the project keeps both languages in its README, docs and release surface. "قَطّ" is glossed in the project as "cat" and "to cut" — a small, useful double edge — but the name is not a doctrine. ([README](../../README.md) · [FAQ](../FAQ.md) · [BRAND_NOTES](../../assets/brand/BRAND_NOTES.md))
@@ -58,7 +62,7 @@ Agents are not short of claims. They are short of evidence. A gateway can say a 
 
 QAT Aegis turns one bounded command into an **effect transaction**: a trial copy under OS confinement, an observed file-effect diff, a deterministic policy verdict, an optional commit or rollback, and a signed receipt with before/after roots, effect nodes and a ledger proof. The browser Lens recomputes the evidence and invites you to forge it. That is the primitive. It is deliberately small enough to attack. ([MANIFESTO](MANIFESTO.md) · [AEGIS_CLAIMS.md](../AEGIS_CLAIMS.md) · [WHY_QAT.md](../WHY_QAT.md))
 
-It is also **not** a claim that the whole problem is solved. It does not prove the model was honest; it does not observe network, process, message or payment effects; the recorder/host is trusted; there is no external audit, no hardware attestation, no token/passport binding and no independent verifier. The boundary is part of the argument. **A proof that hides its failures is a brochure.** ([THREAT_MODEL.md](../THREAT_MODEL.md) · [FRONTIER_STACK.md](../FRONTIER_STACK.md))
+It is also **not** a claim that the whole problem is solved. It does not prove the model was honest; it does not observe network, process, message or payment effects; the recorder/host is trusted; there is no external audit, no hardware attestation, no validated or mandatory token/passport binding (only an optional preview hash-only digest commitment) and no independent verifier. The boundary is part of the argument. **A proof that hides its failures is a brochure.** ([THREAT_MODEL.md](../THREAT_MODEL.md) · [AUTH_BINDING.md](../AUTH_BINDING.md) · [FRONTIER_STACK.md](../FRONTIER_STACK.md))
 
 ### 1.5 Proof is integrity, not marketing
 
@@ -378,7 +382,7 @@ Heritage explains **why we care** and **how we try to work**; it does not make o
 ### 6.5 Proof as integrity, not marketing
 
 - **No proof claims without the artifact.** "With proof" must point to a receipt, verifier, claim ledger or raw result. No "proof" as a decorative adjective.
-- **No claim-ledger gap.** Every public number goes through [AEGIS_CLAIMS.md](../AEGIS_CLAIMS.md); everything not implemented is labelled "not claimed" or "proposed". Current status: no external audit, no WAG-token/Agent-Passport binding, no TEE, no DPoP, no post-quantum, no independent verifier, no CoSAI/AAIF status and no customers. The Aegis Lens is live on fork Pages (40 tests); `docs/verify-receipt.html` is in tree and tested (22 tests passing, including 12 headless-browser checks) for signed `.qat-proof` and `qat.redacted-proof/1`, but it is **not hosted** (`verify.steadywrk.app` does not resolve), is not an Aegis effect-receipt/WAG/DPoP/chain verifier and is not an independent audit. No browser redaction page exists; do not claim one. See [VERIFY_RECEIPT.md](../VERIFY_RECEIPT.md) and [BATTLEFIELD.md](../BATTLEFIELD.md).
+- **No claim-ledger gap.** Every public number goes through [AEGIS_CLAIMS.md](../AEGIS_CLAIMS.md); everything not implemented is labelled "not claimed" or "proposed". Current status: no external audit, no validated or mandatory WAG-token/Agent-Passport binding (an optional preview hash-only digest binding is implemented; [AUTH_BINDING.md](../AUTH_BINDING.md)), no TEE, no DPoP, no post-quantum, no independent verifier, no CoSAI/AAIF status and no customers. The Aegis Lens is live on fork Pages (40 tests); `docs/verify-receipt.html` is in tree and tested (22 tests passing, including 12 headless-browser checks) for signed `.qat-proof` and `qat.redacted-proof/1`, but it is **not hosted** (`verify.steadywrk.app` does not resolve), is not an Aegis effect-receipt/WAG/DPoP/chain verifier and is not an independent audit. No browser redaction page exists; do not claim one. See [VERIFY_RECEIPT.md](../VERIFY_RECEIPT.md) and [BATTLEFIELD.md](../BATTLEFIELD.md).
 - **No "with proof" without limits.** Link the claim ledger/limits; say "self-run", "not audited", "recorder trusted" where relevant.
 - **Corrections are part of the brand.** If a public line overclaims, correct it within 24 hours, date it and thank the finder. Do not delete a valid criticism; do not argue with a critic about tone.
 - **No fake heritage artifacts or invented lineage.** The past is context and metaphor; the proof is current and testable.

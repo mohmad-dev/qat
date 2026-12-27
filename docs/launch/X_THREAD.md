@@ -9,7 +9,7 @@
 **Preflight-gated facts in this thread (verify before posting):**
 - **25-case attack range:** in tree; the run record at commit `a301b939` reports 25 rejected, 0 accepted, valid control accepted, all 14 verifier checks exercised, exit 0; raw JSON/MD in `labs/aegis-attack-range/results/`; video `docs/assets/aegis/attack-range/aegis-attack-range-25.mp4` (56.4 s, 1920×1080, H.264, 2.3 MB), poster and GIF exist; page `docs/aegis-attack-range.html` exists. **Lab README/case matrix now exists (`labs/aegis-attack-range/README.md`); an SRT/transcript was still missing at last check.** Watch the video; verify no secrets/usernames/IPs in frames; add SRT/transcript and alt text before posting (or state that on-screen text is the only captioning). If the media/claims-ledger row are not ready, remove post 1's video reference and post 5 *and the video*, and use the verified core (do not invent a number).
 - **AEGIS-Bench v0:** 11/11 local scenarios at commit `4e57506`, one Windows host, author-run, self-measurement only. Raw results: `bench/aegis-bench-v0/results/`. Do not call it a benchmark win or a comparison.
-- **Links:** the Lens URL is live (verified 200 on 2026-12-27). If PR #83 merges before T0, swap the PR/repo links for upstream URLs. Do not link the upstream repo as if the Aegis code is there before merge.
+- **Links:** PR #83 is merged at `d78ad1c`; canonical Pages are live at https://yousofalali.github.io/qat/ (`aegis.html`, `verify-receipt.html`, `whitepaper.html`, `aegis-attack-range.html`). Use canonical links. The preview release assets remain on the fork, and `verify.steadywrk.app` still does not resolve.
 
 **X rules that apply (primary sources):** [Automation rules](https://help.x.com/en/rules-and-policies/x-automation) (updated April 2026) prohibit automated spam and bulk unsolicited DMs; [Authenticity](https://help.x.com/en/rules-and-policies/authenticity) prohibits bulk/duplicative/irrelevant content, engagement spam, and operating multiple accounts to interact with the same content or amplify it. [How to Post](https://help.x.com/en/using-x/how-to-post) states the 280-character limit (longer posts are available for some accounts). The Help Center pages returned HTTP 403 to an automated fetch on 2026-12-27; re-read them in a browser before posting. No impersonation, no harassment, no competitor mockery, no tagging people or labs for reach, no "please retweet/like" asks, no giveaway/engagement bait, no fake accounts, no buying engagement.
 
@@ -90,10 +90,10 @@ How it works:
 The browser Lens replays the effects scene by scene and recomputes receipt, tree roots, diff, policy verdict and commit state with WebCrypto. It verifies the signed ledger in WASM too.
 
 No install, no upload. Try to forge it:
-https://gptdiamondsridge-gif.github.io/qat/aegis.html
+https://yousofalali.github.io/qat/aegis.html
 ```
 
-**Chars: 279 raw; 249 with URL weighting.** (If the URL becomes the upstream Pages URL after merge, the raw count changes; keep ≤280.)
+**Chars: 270 raw; 249 with URL weighting.** (Canonical Pages URL; re-count in the composer if edited.)
 
 ### Post 5 — the attack range
 
@@ -101,10 +101,10 @@ https://gptdiamondsridge-gif.github.io/qat/aegis.html
 We attacked the evidence itself. 25 tamper, forgery and replay cases ran against the real verifier; the valid control verifies and all 25 attacks are rejected.
 
 Self-run harness, not an audit. Bring a 26th:
-https://github.com/Yousofalali/qat/pull/83
+https://github.com/Yousofalali/qat/pulls
 ```
 
-**Chars: 249 raw; 230 weighted.** *(Preflight-gated; do not post unless verified. `25` is the count of attack cases; the valid control is separate. It is a self-run harness, not an audit or a competitor comparison.)*
+**Chars: 247 raw; 230 weighted.** *(Preflight-gated; do not post unless verified. `25` is the count of attack cases; the valid control is separate. It is a self-run harness, not an audit or a competitor comparison. PR #83 is merged at `d78ad1c`; the link points to the canonical repo's pull requests.)*
 
 ### Post 6 — the red team
 
@@ -131,10 +131,10 @@ A baseline, not evidence of category dominance. README and raw JSON are in the r
 ```text
 In this preview: Aegis + Lens, compose over committed bundles, Probe (MCP canary proof-of-finding), Oracle (signed human escalation), release evidence engine, a composite GitHub Action, Python guard, Node client.
 
-Not on PyPI/npm/Action Marketplace yet. Preview PR #83.
+Not on PyPI/npm/Action Marketplace yet. PR #83 is merged.
 ```
 
-**Chars: 269.** (The HUD, Python guard, Node client and adapter samples are in tree; framework wiring is not executed against the frameworks. If you verify the HUD at T0 and have room, "a local readiness HUD" could be added only if the count stays ≤280; the current copy already says "not on PyPI/npm/Action Marketplace".)
+**Chars: 271.** (The HUD, Python guard, Node client and adapter samples are in tree; framework wiring is not executed against the frameworks. If you verify the HUD at T0 and have room, "a local readiness HUD" could be added only if the count stays ≤280; the current copy already says "not on PyPI/npm/Action Marketplace" and notes the merge.)
 
 ### Post 9 — what is not claimed
 
@@ -162,20 +162,20 @@ Falsifiers are published. If it does not survive your test, say so.
 Code, PR and live preview:
 https://github.com/Yousofalali/qat
 https://github.com/Yousofalali/qat/pull/83
-https://gptdiamondsridge-gif.github.io/qat/aegis.html
+https://yousofalali.github.io/qat/aegis.html
 
 Built in Aqaba. Apache-2.0. Attack it. Design partners welcome after your technical review.
 ```
 
-**Chars: 251 raw; 191 weighted.** Pin the thread after posting. (If merged, replace with upstream release/Pages links; no "official" language until true.)
+**Chars: 242 raw; 191 weighted.** Pin the thread after posting. (PR #83 is merged at `d78ad1c`; canonical Pages link used. There is no upstream preview release — the preview release assets remain on the fork. No "official" language.)
 
 ### Post 12 — the "WAG + Passport" challenge (optional; use after the main thread or as a quote-post of the challenge)
 
 ```text
-WAG (IETF Workload Authorization Grant) + Agent Passport are the authorization half, not post-execution proof. Vendors ship runtime controls and hosted audit. Show us an offline receipt of observed effects. QAT C1 binding not implemented. docs/launch/WAG_PASSPORT_CHALLENGE.md
+WAG (IETF Workload Authorization Grant) + Agent Passport are the authorization half, not post-execution proof. Vendors ship runtime controls and hosted audit. Show us an offline receipt of observed effects. QAT C1 partial: hash-only preview. docs/launch/WAG_PASSPORT_CHALLENGE.md
 ```
 
-**Chars: 276.** (WAG = IETF **Workload Authorization Grant**, `draft-carleton-workload-authz-grant-02`, WIMSE-adopted 2026-12-22; Agent Passport = individual IETF draft `draft-le-agent-passport-03`, not an Okta product. Vendors also ship runtime controls and hosted audit/logs; "authorization half" is rhetorical, not a claim that nothing else exists. Related receipts exist (SCITT, NOA, delegation); QAT is not first/only. QAT has **not** implemented WAG-token/Agent-Passport digest binding in Aegis v0 (C1 not met). Full rules and exact GitHub issue/PR text: [WAG_PASSPORT_CHALLENGE.md](WAG_PASSPORT_CHALLENGE.md).)
+**Chars: 279.** (WAG = IETF **Workload Authorization Grant**, `draft-carleton-workload-authz-grant-02`, WIMSE-adopted 2026-12-22; Agent Passport = individual IETF draft `draft-le-agent-passport-03`, not an Okta product. Vendors also ship runtime controls and hosted audit/logs; "authorization half" is rhetorical, not a claim that nothing else exists. Related receipts exist (SCITT, NOA, delegation); QAT is not first/only. **C1 is partial:** an optional preview hash-only SHA-256 digest binding (`qat-aegis.authorization-binding/1`: `kind` `wag-token`/`agent-passport`, `digest`, optional unverified `action_id`/`issuer`; covered by receipt id, transaction node and Sijill proof; 14 checks unbound / 15 bound; strict flags `--require-auth-binding --expect-auth-kind --expect-auth-digest`) is implemented; token/passport validation, DPoP, nonce/expiry, issuer pinning and the full `qat-authorization-binding/1` / receipt-v2 profile are not. Full rules and exact GitHub issue/PR text: [WAG_PASSPORT_CHALLENGE.md](WAG_PASSPORT_CHALLENGE.md).)
 
 **Runbook for posting:** owner posts posts 1–12 in order within ~2 minutes; pins post 1; attaches the video to post 1; adds alt text; checks the thread renders on mobile; replies to technical questions from the same account; no "please like/retweet"; no DMs to people who did not ask; no tagging labs, vendors, competitors or critics. The owner should stay available 2–3 hours. See [LAUNCH_MECHANICS.md](LAUNCH_MECHANICS.md) §6.3.
 
@@ -195,6 +195,8 @@ Use these as reply chains after the main thread, or as replies to common questio
 14 named verifier checks: proof signatures/hash chain/DAG, receipt id, before/after tree roots, effect diff, policy hash and verdict, effect root, effect nodes, transaction node, decision node, ledger anchors, commit consistency. The Lens repeats the recomputable parts.
 ```
 
+*(14 checks for an unbound receipt. A receipt carrying the optional preview hash-only authorization binding adds an `authorization-binding` check — 15 checks. Strict verify flags can require the binding and match the expected kind and digest.)*
+
 **A2 — recomputed vs signed-only (264 chars):**
 
 ```text
@@ -213,6 +215,8 @@ Trust boundary: without --public-key the report says self-consistent. Pin the le
 Why 14 checks: a proof can verify while a preview is wrong. Receipt, trees, diff, policy, verdict, commit and ledger bindings each have a separate failure mode. The Lens adds browser-side recomputation; neither verifier alone is the whole proof.
 ```
 
+*(The copy says 14 because it describes an unbound receipt; a bound receipt verifies with 15 checks and can be required to match an expected kind and digest.)*
+
 ### Thread B — what the 25-case range does and does not prove
 
 **B1 — what the cases are (267 chars):**
@@ -230,7 +234,7 @@ What 25/25 does not mean: not an audit, not a fuzzer, not completeness, not a co
 **B3 — run it / add a case (218 chars):**
 
 ```text
-Run it: labs/aegis-attack-range in the preview branch; raw output and the split-screen video are in the same tree. Add a case via PR. If a 26th verifies while hiding or inventing an effect, that is the finding we want.
+Run it: labs/aegis-attack-range in the canonical repo; raw output and the split-screen video are in the same tree. Add a case via PR. If a 26th verifies while hiding or inventing an effect, that is the finding we want.
 ```
 
 **B4 — what the video shows (205 chars; only if the frames match):**
@@ -261,12 +265,12 @@ Metadata effects mean a command could change a mode or attribute without the rec
 
 ### Thread D — how to run it and what is actually published
 
-**D1 — try it (237 raw / 207 weighted):**
+**D1 — try it (246 raw / 213 weighted):**
 
 ```text
 Try it:
-- no install: open the live Lens at https://gptdiamondsridge-gif.github.io/qat/aegis.html
-- source: fetch feat/aegis-omega, then cargo run -p qat-cli -- aegis demo
+- no install: open the live Lens at https://yousofalali.github.io/qat/aegis.html
+- source: clone https://github.com/Yousofalali/qat, then cargo run -p qat-cli -- aegis demo
 - verify: qat aegis verify examples/aegis-demo/allowed.aegis.json
 ```
 
@@ -276,10 +280,10 @@ Try it:
 Where it plugs in: qat wrap/qat proxy for MCP tool calls before a server; qat proxy-http for Streamable HTTP; Aegis wraps a command's file effects; composite Action verifies a bundle in CI; Claude plugin/skill and Python/Node guards. Adapters are sample-only; wiring untested.
 ```
 
-**D3 — publish status (234 chars):**
+**D3 — publish status (228 chars):**
 
 ```text
-Labels matter: Action not on Marketplace; Python client/guard not on PyPI; Node/npm not published; plugin not in an official marketplace; preview release is Windows x64. Upstream repo + PR #83 are canonical; fork Pages is the preview.
+Labels matter: Action not on Marketplace; Python client/guard not on PyPI; Node/npm not published; plugin not in an official marketplace; preview release is Windows x64. Canonical repo + Pages are live; PR #83 merged at d78ad1c.
 ```
 
 **D4 — demo is self-consistency (234 chars):**
@@ -304,7 +308,7 @@ We do not claim an audit, a customer, a partner, a standard, revenue or an endor
 
 ### Thread F — call-time authorization vs post-execution evidence
 
-Use these as replies to "isn't a gateway/identity layer enough?", or as an optional companion thread. All are ≤280 characters. Keep the scope: QAT-mediated calls only; no named-vendor product claims; QAT has not implemented WAG-token/Passport-digest binding in Aegis v0.
+Use these as replies to "isn't a gateway/identity layer enough?", or as an optional companion thread. All are ≤280 characters. Keep the scope: QAT-mediated calls only; no named-vendor product claims; WAG = IETF Workload Authorization Grant and Agent Passport = `draft-le-agent-passport-03`; QAT's C1 is partial: an optional preview hash-only SHA-256 digest binding is implemented, with no token/passport validation, DPoP, nonce/expiry, issuer pinning or full profile.
 
 **F1 — gate vs runtime (268 chars; revised — acknowledge runtime controls, no "blindness" claim):**
 
@@ -338,11 +342,13 @@ Vendor-hosted telemetry and audit trails are not portable signed receipts; audit
 
 *(F5 replaces the inaccurate "optional signatures + heavy SIEM plumbing" framing with the evidence-backed contrast from BATTLEFIELD. QAT's evidence path is signed on its mediated route; verification is self-consistent unless the key is pinned; redacted projections are unsigned. No claim about any named vendor's internals.)*
 
-**F6 — the binding requirement (262 chars):**
+**F6 — the binding requirement (279 chars):**
 
 ```text
-Requirement: bind the receipt to the WAG token hash or Agent Passport digest, so it still proves which authorization artifact was used after expiry. Aegis v0 does not implement that binding yet; it is a spec requirement/prototype. An invitation, not superiority.
+Bind the receipt to the WAG token hash or Agent Passport digest, so it still proves which authorization artifact was used after expiry. Aegis has an optional preview hash-only binding; no token/passport validation or full profile yet (C1 partial). An invitation, not superiority.
 ```
+
+*(C1 is partial. The optional preview binding stores a `kind` and SHA-256 `digest` plus optional unverified `action_id`/`issuer`, is signed into receipt id, transaction node and Sijill proof, and adds a 15th verifier check when present. Token/passport validation, DPoP, nonce/expiry, issuer pinning and the full `qat-authorization-binding/1` / receipt-v2 profile are not implemented.)*
 
 **F7 — the open challenge (277 chars; no @-tags, no mass contact):**
 
@@ -350,7 +356,7 @@ Requirement: bind the receipt to the WAG token hash or Agent Passport digest, so
 Open to Anthropic, OpenAI, Okta and any WAG/Agent Passport/runtime vendor: submit an offline-verifiable post-execution receipt that binds the token/passport digest to observed effects. No mockery, no unverified product claims, no @-tags, no mass contact. Nothing has been sent.
 ```
 
-**Challenge file:** [WAG_PASSPORT_CHALLENGE.md](WAG_PASSPORT_CHALLENGE.md) — rules, scoring criteria, QAT's own self-score (C1 binding: not implemented), exact GitHub issue/PR text, and the one-line copy **"WAG + Agent Passport are the authorization half. Show us the post-execution proof."** WAG/Agent Passport definitions and related work are in that file. No vendor has been contacted; public posting requires the owner's accounts.
+**Challenge file:** [WAG_PASSPORT_CHALLENGE.md](WAG_PASSPORT_CHALLENGE.md) — rules, scoring criteria, QAT's own self-score (C1 binding: **partial** — optional preview hash-only digest binding; token/passport validation, DPoP, nonce/expiry, issuer pinning and full profile not implemented), exact GitHub issue/PR text, and the one-line copy **"WAG + Agent Passport are the authorization half. Show us the post-execution proof."** WAG/Agent Passport definitions and related work are in that file. No vendor has been contacted; public posting requires the owner's accounts.
 
 **Reply policy:** reply to technical questions first; point to the claim ledger and docs; do not argue with critics; do not name or mock competitors; do not ask for likes/retweets/follows; do not DM people who did not ask; if someone reports a vulnerability, move to private disclosure (SECURITY.md) and do not discuss details publicly; if a claim is wrong, correct it within 24h and pin the correction. Agents draft; the owner posts.
 
@@ -376,21 +382,21 @@ Open to Anthropic, OpenAI, Okta and any WAG/Agent Passport/runtime vendor: submi
 >
 > QAT Aegis is a research preview that treats one consequential command as an **effect transaction**. It snapshots a workspace, runs the command in a trial copy under OS confinement, diffs the real file effects, applies a declarative policy to those effects, optionally commits them with optimistic preconditions and rollback, and seals the receipt, tree manifests and a signed Sijill proof into one bundle. A native verifier checks it offline. The browser Lens replays the effects and recomputes receipt id, tree roots, effect diff, policy verdict and commit state with WebCrypto, and verifies the signed ledger in WASM.
 >
-> **What is new in this preview.** The Aegis kernel and Lens; a 25-case tamper, forgery and replay range run against the real verifier; composition over committed bundles; a composite GitHub Action; Python and Node guards; and AEGIS-Bench v0, a local self-measurement harness. The in-tree `verify-receipt` page (22 tests passing; not hosted; signed `.qat-proof` and `qat.redacted-proof/1`, not Aegis effect receipts) adds a second browser-native check. The broader stack includes Probe for deterministic MCP proof-of-finding, Oracle for signed human escalation, a live readiness HUD, and a proof-carrying release-evidence engine. Some of those are in tree and not yet published to registries; the release is a Windows x64 preview on the fork pending PR #83.
+> **What is new in this preview.** The Aegis kernel and Lens; a 25-case tamper, forgery and replay range run against the real verifier; composition over committed bundles; a composite GitHub Action; Python and Node guards; an optional preview hash-only authorization binding (kind + SHA-256 digest; C1 partial; no token/passport validation); and AEGIS-Bench v0, a local self-measurement harness. The `verify-receipt` page (22 tests passing; hosted on canonical Pages at https://yousofalali.github.io/qat/verify-receipt.html; signed `.qat-proof` and `qat.redacted-proof/1`, not Aegis effect receipts) adds a second browser-native check. The broader stack includes Probe for deterministic MCP proof-of-finding, Oracle for signed human escalation, a live readiness HUD, and a proof-carrying release-evidence engine. Some of those are in tree and not yet published to registries; PR #83 is merged at `d78ad1c` and the Windows x64 preview release assets remain on the fork.
 >
 > **What we attacked.** We red-teamed our own first build and found four critical Windows issues: a commit ancestor/junction swap, hidden NTFS alternate streams, an over-broad program-directory access grant, and a QAT home inside the workspace that leaked the signing key. The original exploit scripts now fail; the residual limits are published — metadata is not an effect, the recorder/host is trusted, and the non-Windows commit path still has an ancestor race. The 25-case attack range is our evidence-bundle tamper range: 25 defined attacks rejected by the real verifier, valid control accepted. It is a self-run harness, not an audit, and not a claim of completeness. We are asking for a 26th case.
 >
 > **Benchmarks, honestly.** AEGIS-Bench v0 is a self-measurement harness: 11/11 scenarios on one Windows host at commit 4e57506. It is not a competitor benchmark, has no independent reproduction, and cannot establish category dominance. A comparative evaluation needs a pre-registered protocol, external entrants, an independent evaluator and an independent verifier implementation. That is next; it is not done.
 >
-> **What we are not claiming.** Not audited; not production-ready; not a standard and not SCITT-conformant; no external timestamp, transparency log, witness, TEE attestation, PQC, DPoP, WAG or Agent Passport binding; no typed network, message, payment or computer-use effects; no claim that a log cannot be rewritten by a compromised host; no customer, revenue, partner, endorsement or government backing. The preview is deliberately narrow: file-content effects inside the trial copy, with the trust boundaries written down. Aegis is not hardware-attested; the recorder/host is trusted; verification without a key pin is self-consistent, not identity. `verify-receipt` is in tree, not hosted; `verify.steadywrk.app` does not resolve. No independent audit.
+> **What we are not claiming.** Not audited; not production-ready; not a standard and not SCITT-conformant; no external timestamp, transparency log, witness, TEE attestation, PQC, DPoP, token/passport validation or full authorization-binding profile (only an optional preview hash-only binding is implemented; C1 partial); no typed network, message, payment or computer-use effects; no claim that a log cannot be rewritten by a compromised host; no customer, revenue, partner, endorsement or government backing. The preview is deliberately narrow: file-content effects inside the trial copy, with the trust boundaries written down. Aegis is not hardware-attested; the recorder/host is trusted; verification without a key pin is self-consistent, not identity. `verify-receipt` is hosted on canonical Pages; `verify.steadywrk.app` does not resolve. No independent audit.
 >
-> **Identity at the gate is not an execution record.** WAG (IETF Workload Authorization Grant, `draft-carleton-workload-authz-grant-02`, WIMSE-adopted 2026-12-22) and Agent Passport (`draft-le-agent-passport-03`, an individual draft — not an Okta product) are the authorization/identity half. Neither is post-execution proof; vendors also ship runtime controls and hosted audit/logs. For calls routed through the QAT MCP proxy, allow and deny decisions are signed `observed` ledger nodes (BLAKE3+SHA-256 digests, parent-linked Merkle-DAG; offline verify; `qat-verify-wasm`); `qat proof redact` adds `qat.redacted-proof/1` salted per-field commitments (unsigned, not encryption). It does not see unproxied tools, the shell or syscalls, and Aegis does not observe network/process effects. No TEE/PQC/DPoP/cross-call chain is shipped.
+> **Identity at the gate is not an execution record.** WAG (IETF Workload Authorization Grant, `draft-carleton-workload-authz-grant-02`, WIMSE-adopted 2026-12-22) and Agent Passport (`draft-le-agent-passport-03`, an individual draft — not an Okta product) are the authorization/identity half. Neither is post-execution proof; vendors also ship runtime controls and hosted audit/logs. For calls routed through the QAT MCP proxy, allow and deny decisions are signed `observed` ledger nodes (BLAKE3+SHA-256 digests, parent-linked Merkle-DAG; offline verify; `qat-verify-wasm`); `qat proof redact` adds `qat.redacted-proof/1` salted per-field commitments (unsigned, not encryption). It does not see unproxied tools, the shell or syscalls, and Aegis does not observe network/process effects. No TEE/PQC/DPoP/cross-call chain or token/passport validation is shipped; the optional preview hash-only authorization binding records kind + SHA-256 digest, not a validated authorization.
 >
-> **The WAG + Agent Passport challenge.** We are inviting Anthropic, OpenAI, Okta and any WAG / Agent Passport / gateway / runtime-control / hosted-audit team to submit an offline-verifiable post-execution receipt that binds the **WAG token hash or Agent Passport digest** to observed effects — so it still proves which authorization artifact was used after the token expires. No mockery, no unverified product claims, no @-tags, no mass contact; receipts exist in other forms and QAT is not first/only. QAT has **not** implemented that binding in Aegis v0 yet (C1 not met); this is an invitation to build/compare, not a claim of superiority. Rules: [WAG_PASSPORT_CHALLENGE.md](WAG_PASSPORT_CHALLENGE.md). **WAG + Agent Passport are the authorization half. Show us the post-execution proof.**
+> **The WAG + Agent Passport challenge.** We are inviting Anthropic, OpenAI, Okta and any WAG / Agent Passport / gateway / runtime-control / hosted-audit team to submit an offline-verifiable post-execution receipt that binds the **WAG token hash or Agent Passport digest** to observed effects — so it still proves which authorization artifact was used after the token expires. No mockery, no unverified product claims, no @-tags, no mass contact; receipts exist in other forms and QAT is not first/only. QAT ships only an optional preview hash-only binding in Aegis v0 (kind + SHA-256 digest; signed into the receipt; strict verify flags), with no token/passport validation, DPoP, nonce/expiry, issuer pinning or full profile (C1 **partial**, not met); this is an invitation to build/compare, not a claim of superiority. Rules: [WAG_PASSPORT_CHALLENGE.md](WAG_PASSPORT_CHALLENGE.md). **WAG + Agent Passport are the authorization half. Show us the post-execution proof.**
 >
 > **Why it might matter.** Gateways, runtime controls and hosted audit make or record decisions; they are real and useful. The missing object is a portable answer to *what changed, under whose policy, with what commit state, and can I recompute it without trusting the vendor*. If that object is useful, it should survive gateways embedding it, red teams attacking it, independent implementers rebuilding the verifier, and auditors or counterparties asking for it in a real dispute. If it is not useful, the falsifiers are published too: if legitimate work is blocked, if an independent verifier cannot agree, if a new tamper case passes, if no one will run a pilot — say so. We will publish the result.
 >
-> **Try it.** No install, no upload: the live Lens at gptdiamondsridge-gif.github.io/qat/aegis.html. Or run `qat aegis demo` and `qat aegis verify`. An in-tree `verify-receipt` page checks signed proofs and redacted projections; it is not hosted yet. The claim ledger, threat model, red-team report and raw results are in the repository. The spec is a personal draft, not an IETF submission; the standards route is DISPATCH, not SCITT.
+> **Try it.** No install, no upload: the live Lens at yousofalali.github.io/qat/aegis.html. Or run `qat aegis demo` and `qat aegis verify`. The `verify-receipt` page (https://yousofalali.github.io/qat/verify-receipt.html) checks signed proofs and redacted projections. The claim ledger, threat model, red-team report and raw results are in the repository. The spec is a personal draft, not an IETF submission; the standards route is DISPATCH, not SCITT.
 >
 > **What we want.** Hostile technical review: break the evidence format, try to forge a bundle, add a case to the range, build a second verifier, or tell us this is the wrong object for your stack. We are looking for a small number of design partners with one consequential workflow, and external reviewers who will publish what they find. We are not asking for upvotes, endorsements or a badge. Intent is a claim. Effect is evidence.
 >

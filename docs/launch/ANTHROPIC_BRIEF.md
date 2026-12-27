@@ -38,6 +38,8 @@ QAT Aegis turns an action into an **effect transaction**:
    recomputation of the receipt id, policy hash, tree roots, diff, effect root,
    verdict and commit state.
 
+An **optional preview hash-only authorization binding** is also implemented. A receipt may carry a `qat-aegis.authorization-binding/1` object naming `wag-token` or `agent-passport` and the SHA-256 digest of the artifact (plus optional unverified `action_id`/`issuer`), covered by the receipt id, transaction node and Sijill proof. Unbound receipts verify with 14 checks; bound receipts with 15; strict verify flags can require the binding and match the expected kind and digest. This is a hash commitment only: token/passport validation, DPoP, nonce/expiry, issuer pinning and the full proposed `qat-authorization-binding/1` / receipt-v2 profile remain unimplemented, so C1 is **partial**, not met.
+
 The first build is intentionally narrow: filesystem effects, copy-based trial,
 OS confinement, signed ledger proof, native/browser verification. Network,
 message, payment and computer-use effects are specified adapters with honest
@@ -75,11 +77,13 @@ status labels, not claimed coverage.
 - `qat aegis demo` commits an allowed two-effect transaction and rolls back a
   blocked one on Windows AppContainer; both bundles verify under their
   generated demo keys (same-key self-consistency, not an out-of-band pin).
-- The Aegis crate has 46 tests on Windows (21 unit + 14 integration + 11 composition) at the
+- The Aegis crate has **48 tests** on Windows (22 unit + 15 integration + 11 composition) at the
   time of this draft, covering allowed commit, blocked rollback, dry-run,
   deletion, command failure, timeout, tamper detection, commit refusal without
   confinement, confined/unconfined honesty, ADS refusal, and workspace/home/
-  program overlap refusal. The browser verifier runs 40 checks including
+  program overlap refusal; the integration suite also covers the optional
+  preview hash-only authorization binding (bound 15-check verification, strict
+  require/expect flags and mismatch refusal). The browser verifier runs 40 checks including
   headless Chromium and Rust/JS differential verification.
 - An internal adversarial red-team found four critical Windows issues in the
   first build (junction-swap commit race, hidden NTFS alternate streams,
@@ -89,6 +93,13 @@ status labels, not claimed coverage.
   (notably metadata effects and the non-Windows commit race) are public in
   `research/08-aegis-redteam.md` and `research/08-aegis-redteam-remediation.md`.
 - The open draft specification and conformance sample are in the repository.
+  Draft-00 describes the 14-check unbound verifier; the optional preview
+  binding is documented in [`AUTH_BINDING.md`](../AUTH_BINDING.md) and is not
+  yet part of that draft's wire format.
+- PR #83 is merged into `Yousofalali/qat` main at `d78ad1c`; canonical Pages
+  are live at <https://yousofalali.github.io/qat/> (Lens, verify-receipt,
+  whitepaper, attack range). The Windows x64 preview release assets remain on
+  the fork.
 - Companion crates in tree: `qat-oracle` (signed human escalation, 47 checks),
   `qat-probe` (deterministic MCP proof-of-finding, 36 tests), and the
   proof-carrying evidence/changelog engine (56 tests).
@@ -130,6 +141,10 @@ No such claim will be made without the corresponding evidence.
 - The draft is not an IETF submission. `qat-zk` is not zero-knowledge.
 - The first-build red-team report remains part of the release record; this is
   a hardened research preview, not an independently audited production kernel.
+- The authorization binding is an optional preview hash commitment only. It
+  does not validate WAG tokens or Agent Passports, has no DPoP, nonce/expiry
+  or issuer pinning, and is not the full `qat-authorization-binding/1` /
+  receipt-v2 profile; C1 is partial, not met.
 
 ## Contact
 

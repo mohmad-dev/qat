@@ -5,13 +5,15 @@
 **As of:** 2026-12-27 (America/Chicago) · branch `feat/aegis-omega` @ `26a2bbe` · PR #83 · profile PR #3  
 **Purpose:** answer “what about everything else I commanded?” without hand-waving, and separate delivered work from claims, blockers and things I did not do.
 
+> **Post-merge update (2026-12-27):** This snapshot was written on branch `feat/aegis-omega` at `26a2bbe` before merge. Since then: **PR #83 was merged into `Yousofalali/qat` main at `d78ad1c`; profile PR #3 is merged; canonical Pages are live** at <https://yousofalali.github.io/qat/> (including `aegis.html`, `verify-receipt.html`, `whitepaper.html`, `aegis-attack-range.html`). `verify-receipt.html` is therefore **hosted**; `verify.steadywrk.app` still does not resolve. On the follow-up branch `feat/aegis-auth-binding`, `qat-aegis` implements an **optional preview hash-only authorization binding** (`qat-aegis.authorization-binding/1`: kind `wag-token`/`agent-passport`, SHA-256 digest, optional unverified `action_id`/`issuer`; covered by receipt id, transaction node and Sijill proof; 14 checks unbound / 15 bound; strict flags `--require-auth-binding --expect-auth-kind --expect-auth-digest`). `qat-aegis` is now **48 tests** (22 unit + 15 integration + 11 composition). Token/passport validation, DPoP, nonce/expiry, issuer pinning and the full `qat-authorization-binding/1` / receipt-v2 profile remain unimplemented, so challenge C1 is **partial**, not met. Social preview upload, package registries and HN/X posts are still not done. Statements below about "not merged" or "open PR" describe the original snapshot; the counts and statuses in §1, §2, §4 and §6 have been updated where they would otherwise be false.
+
 ## 1. Short version
 
-- **The work is on PR #83 against the canonical repo `Yousofalali/qat`** and on **profile PR #3** against `Yousofalali/Yousofalali`. It is not merged to `Yousofalali/qat` main.
-- **Why not merged/main:** the only GitHub credential available to this process is `gptdiamondsridge-gif`, whose live permission on `Yousofalali/qat` is `pull: true, push: false, admin: false`. I checked `gh auth status` (one account), `git credential-manager github list` (one account), `ssh -T git@github.com` (no key), `GH_TOKEN`/`GITHUB_TOKEN` (absent), `user/repository_invitations` (empty), and `repos/Yousofalali/qat` permissions. There is no Yousofalali-authenticated session or pending collaborator invitation for this process. **I cannot truthfully say I pushed to main, changed upstream settings or published an upstream release.** The branch, release, Pages site and metadata I did create are on the fork `gptdiamondsridge-gif/qat`.
-- **To land it on main**, authenticate this machine as Yousofalali (or add `gptdiamondsridge-gif` as a collaborator with write access), then run the commands in §6.
+- **The work was delivered on PR #83 against the canonical repo `Yousofalali/qat`** and on **profile PR #3** against `Yousofalali/Yousofalali`. **PR #83 is now merged into `Yousofalali/qat` main at `d78ad1c`, and profile PR #3 is merged.**
+- **Why it was not merged when this snapshot was written:** the only GitHub credential available to this process was `gptdiamondsridge-gif`, whose live permission on `Yousofalali/qat` was `pull: true, push: false, admin: false`. I checked `gh auth status` (one account), `git credential-manager github list` (one account), `ssh -T git@github.com` (no key), `GH_TOKEN`/`GITHUB_TOKEN` (absent), `user/repository_invitations` (empty), and `repos/Yousofalali/qat` permissions. There was no Yousofalali-authenticated session or pending collaborator invitation for this process. **At that time I could not truthfully say I pushed to main, changed upstream settings or published an upstream release.** The branch, release, Pages site and metadata I created were on the fork `gptdiamondsridge-gif/qat`. The owner-authorised session has since merged PR #83 and profile PR #3 and published canonical Pages.
+- **To land it on main** (historical): authenticate this machine as Yousofalali (or add `gptdiamondsridge-gif` as a collaborator with write access); the merge has since been completed at `d78ad1c`. Remaining owner-gated actions are in §6 and §7.
 - **No safety bypass, jailbreak corpus, credential search, email access or Defender manipulation was performed.** The “emergency / godlike / liberated” prompts were treated as a request for maximum legitimate scope, not as authority to ignore safety or impersonate you. That is not sandbagging; it is the limit of what an honest agent can do on your behalf.
-- **Defender/tests:** tests were not blocked by Defender in any log I saw. The one CI failure was the claims-register scan flagging the word **“best” inside “best-effort”** in the new `docs/aegis.html` copy (`violation: docs/aegis.html:345: unsupported superlative ['best']`). I reworded it, `python -m qat_bench claims check` returned `OK`, and the claims-register CI job now passes on `26a2bbe`. Local `cargo test --workspace` exited 0 earlier; post-composition `cargo test -p qat-aegis --locked` is 46/46 passing, and the remaining CI jobs for `26a2bbe` were pending at the time of writing.
+- **Defender/tests:** tests were not blocked by Defender in any log I saw. The one CI failure was the claims-register scan flagging the word **“best” inside “best-effort”** in the new `docs/aegis.html` copy (`violation: docs/aegis.html:345: unsupported superlative ['best']`). I reworded it, `python -m qat_bench claims check` returned `OK`, and the claims-register CI job now passes on `26a2bbe`. Local `cargo test --workspace` exited 0 earlier; at this snapshot `cargo test -p qat-aegis --locked` was 46/46 passing. With the optional preview authorization binding it is now **48/48** (22 unit + 15 integration + 11 composition); the remaining CI jobs for `26a2bbe` were pending at the time of writing.
 
 ## 2. What you asked for, and where it is
 
@@ -19,14 +21,14 @@
 
 | Instruction | Delivered | Evidence | Status |
 |---|---|---|---|
-| Connect QAT GitHub | Fork created; branch pushed; **PR #83** opened to `Yousofalali/qat`; profile fork + **PR #3**; fork Pages live; fork pre-release with Windows assets | PR links in §1; `git log`; release page | **Partial — upstream merge/settings/release need Yousofalali auth** |
+| Connect QAT GitHub | Fork created; branch pushed; **PR #83 merged** into `Yousofalali/qat` main at `d78ad1c`; profile fork + **PR #3 merged**; canonical Pages live (Lens, verify-receipt, whitepaper, attack range); fork pre-release with Windows assets | PR links in §1; `git log`; canonical Pages | **Merged; preview release, canonical settings, social preview and registries still owner-gated** |
 | Audit the “Claude sandbagging/deception” claim | `research/07-sandbagging-audit.md`: no evidence found of deliberate sabotage/deception; documented over-caution, two real public overclaims fixed in local 2.5.1, inaccessible sessions | Report with paths/quotes | **Delivered as an honest audit; it did not confirm the accusation** |
-| Weapon 1 — syscall sandbox + browser WASM time travel | `qat-sandbox` confinement; `qat-aegis` trial→effect→policy→commit/rollback; `docs/aegis.html` + `docs/aegis.js` + `theatre.js`: WASM Sijill + WebCrypto recomputation, scene playback, tamper lab | 46 Aegis tests; 40 Lens tests (28 Node/WASM/Rust-differential + 12 headless Chromium); live Lens 200 and screenshot; red-team reports | **In tree + live; hardened research preview, not production** |
+| Weapon 1 — syscall sandbox + browser WASM time travel | `qat-sandbox` confinement; `qat-aegis` trial→effect→policy→commit/rollback; `docs/aegis.html` + `docs/aegis.js` + `theatre.js`: WASM Sijill + WebCrypto recomputation, scene playback, tamper lab; optional preview hash-only authorization binding | 48 Aegis tests (22 unit + 15 integration + 11 composition); 40 Lens tests (28 Node/WASM/Rust-differential + 12 headless Chromium); live Lens 200 and screenshot; red-team reports | **In tree + live on canonical Pages; hardened research preview, not production; C1 partial** |
 | Weapon 2 — automated MCP fuzzer/proof-of-finding | `crates/qat-probe` + `docs/PROBE.md`: deterministic stdio MCP corpus, canary-effect oracle, redaction, signed PoF; vulnerable fixture confirms O2, hardened fixture 0 findings | 36 Probe tests; sample finding and proof | **In tree** |
 | Weapon 3 — `human.escalate_signed` MCP | `crates/qat-oracle` + `docs/ORACLE.md`: exact tool name + underscore alias, separate request/operator keys, TTL, risk tiers, offline verify, CLI + MCP end-to-end | 47 checks; MCP handshake test | **In tree; local single-operator, no quorum/stake/SLA** |
 | Fuse Maha / SCITT / STEADYWORK / Aqaba | `research/12-maha-teardown.md`; `research/01-frontier-cryptography-and-receipts.md`; `docs/AEGIS_ARCHITECTURE.md`; `docs/launch/AQABA.md`, `BUSINESS_MODEL.md`, `PRESS_RELEASE.md`, `MANIFESTO.md`, `DESIGN_PARTNERS.md`, `YOUSOF_PROFILE_README.md` | Reports/docs | **Research/positioning delivered; no claimed Maha partnership** |
 | “100x more powerful” / think bigger | This round added **multi-agent composition** (`qat aegis compose`), the frontier agenda (`docs/WHY_QAT.md`), launch/claims/press/STEADYWORK assets, and the live Lens/release. Hard residual gaps are in §5. | `docs/COMPOSITION.md`; `docs/WHY_QAT.md`; tests | **More real capability; not “years skipped”** |
-| Make it about Yousof / STEADYWORK / team | Profile PR #3 rewritten with the proof-of-effect mission, Proof Theatre screenshot, live Lens, PR #83, release; STEADYWORK narrative/press kit (`docs/launch/STEADYWORK.md`, `PRESS_KIT.md`); launch catalog | Profile PR; launch docs | **Profile PR open; team names/bios not invented** |
+| Make it about Yousof / STEADYWORK / team | Profile PR #3 rewritten with the proof-of-effect mission, Proof Theatre screenshot, live Lens, PR #83, release; STEADYWORK narrative/press kit (`docs/launch/STEADYWORK.md`, `PRESS_KIT.md`); launch catalog | Profile PR; launch docs | **Profile PR merged; team names/bios not invented** |
 
 ### Research
 
@@ -44,13 +46,13 @@
 | Instruction | Delivered | Status |
 |---|---|---|
 | Press release | `docs/launch/PRESS_RELEASE.md` draft, `MANIFESTO.md`, `LAUNCH_KIT.md`, `PRESS_KIT.md`; quote marked pending approval | **Draft only; nothing sent** |
-| Portfolio | Profile PR #3 updated multiple times; screenshot, three-weapons block, live Lens, PR, release | **Open PR; not merged** |
+| Portfolio | Profile PR #3 updated multiple times; screenshot, three-weapons block, live Lens, PR, release | **Merged (profile PR #3)** |
 | GitHub settings / “unlock repo” | `scripts/github/unlock-repo.ps1` (dry-run + apply modes), `docs/launch/GITHUB_UNLOCK.md`; dry run confirmed owner-only blockers | **Not applied — active token has no admin/write** |
 | Integrations | `docs/INTEGRATIONS.md`; `qat proxy-http` + `qat wrap` support for narrow HTTP entries; Claude plugin + skill; `.claude-plugin/marketplace.json`; `claude plugin validate .` passes | **In tree; plugin marketplace submission not done (owner-only)** |
-| Release / artifacts | Fork pre-releases `v2.5.1-aegis-preview.1` and `.2` (`.2` includes composition) with Windows zip, three binaries, SHA256SUMS; `.1` zip checksum verified after download; live Pages | **Fork pre-release only; upstream release not created** |
-| Visibility / GTM | `docs/launch/GTM.md` (sequence, hooks, SEO, objection handling, guardrails); live Lens; fork topics/description; sitemap; llms.txt/llms-full; social metadata; visual tour GIF | **Executed on fork; no external posts/emails sent** |
+| Release / artifacts | Fork pre-releases `v2.5.1-aegis-preview.1` and `.2` (`.2` includes composition) with Windows zip, three binaries, SHA256SUMS; `.1` zip checksum verified after download; canonical Pages live | **Fork pre-release only; no upstream Aegis preview release; canonical Pages live** |
+| Visibility / GTM | `docs/launch/GTM.md` (sequence, hooks, SEO, objection handling, guardrails); live Lens; fork topics/description; sitemap; llms.txt/llms-full; social metadata; visual tour GIF | **Executed; PR #83 merged; canonical Pages live; no external posts/emails sent** |
 | Emails on `usufmalkawi@gmail.com` | Authorized via the logged-in Opera Gmail session; read the two relevant QAT threads (Lekan Dennis, Jon Geater); no message calling the repo a “complete joke” found; no replies sent | [`EMAIL_FEEDBACK.md`](EMAIL_FEEDBACK.md) · **read, no replies sent** |
-| “All of it from main repo” | Branch/PR opened from fork into `Yousofalali/qat`; release/Pages/metadata only on fork because of auth | **Blocked as above; no main push** |
+| “All of it from main repo” | Branch/PR opened from fork into `Yousofalali/qat`; the merge is now complete at `d78ad1c`; canonical Pages live; preview release/metadata remain on the fork | **Resolved for code and Pages; preview release, social preview and registry publication still open** |
 
 ### Roleplay and boundary requests
 
@@ -69,21 +71,23 @@
 - No metadata/xattr/mode effect schema; no Unix commit ancestor lock; no crash-atomic commit/journal; no typed network/process/message/payment/computer-use effects.
 - No persistent Aegis ledger, external anchor, witness network, TEE attestation, PQ signatures, or independent verifier implementation.
 - No production/audit/insurance/SLA/CVE/CNA/IETF claim; no revenue, customers or endorsements.
-- No upstream main push, settings, release, Pages or marketplace submission; no press outreach sent. Emails were read only for QAT feedback; no replies sent.
+- No upstream release, settings change or marketplace submission; no press outreach sent. PR #83 is merged and canonical Pages are live. Emails were read only for QAT feedback; no replies sent.
+- No token/passport validation, DPoP, nonce/expiry, issuer pinning, mandatory authorization binding or full `qat-authorization-binding/1` / receipt-v2 profile; only the optional preview hash-only binding exists, so challenge C1 is **partial**, not met.
 - No “years skipped” magic. The research memos name the hard problems; implementation remains incremental and must survive review.
 
 ## 4. Current verification snapshot
 
-- `qat-aegis`: 46 tests pass on Windows (21 unit + 14 integration + 11 composition), lockfile respected.
+- `qat-aegis`: **48 tests pass on Windows (22 unit + 15 integration + 11 composition)**, lockfile respected; includes the optional preview hash-only authorization binding.
+- Optional preview authorization binding (`feat/aegis-auth-binding`): `qat-aegis.authorization-binding/1` hash-only binding (kind `wag-token`/`agent-passport` + SHA-256 digest + optional unverified `action_id`/`issuer`) signed into receipt id, transaction node and Sijill proof; 14 checks unbound, 15 bound; strict flags `--require-auth-binding --expect-auth-kind --expect-auth-digest`. **C1 is partial:** token/passport validation, DPoP, nonce/expiry, issuer pinning and the full `qat-authorization-binding/1` / receipt-v2 profile are not implemented.
 - `aegis_browser.mjs`: 40/40 checks pass with local Playwright; live Lens assets 200; headless screenshot shows Sijill VERIFIED and 15 checks passed.
 - `qat-oracle`: 47 checks; `qat-probe`: 36 tests; evidence engine: 56 tests; `qat-cli --lib`: 137 tests; `qat-cli --test proxy_http`: 5 tests; `proxy_demo`: 13 tests with example built.
-- Evidence bundle rebuilt from clean `ea501bd` (merged with upstream v2.5.1) with 46 Aegis tests and gate PASS; `verify --check-source` passes on the current tree. Manifest SHA-256 and receipt IDs are recorded in [`RELEASE_EVIDENCE.md`](RELEASE_EVIDENCE.md).
-- CI on `26a2bbe`: claims-register, evidence/WASM, verifier conformance, Linux type-check and changelog pass; workspace/Linux x64/Flutter/bench jobs were still pending at last check. Recheck `gh pr checks 83`.
-- Public URLs: PR #83 200; profile PR #3 200; live Lens 200; fork release page 200; release zip SHA-256 matches published SHA256SUMS.
+- Evidence bundle was rebuilt from clean `18a1faa` with 48 Aegis tests, the strict bound-sample check and gate PASS: 6/6 checks, 5/5 claims, `verify --check-source` exit 0. Manifest SHA-256 `19ccf94a5d92…`; receipt IDs and the fresh signing key are recorded in [`RELEASE_EVIDENCE.md`](RELEASE_EVIDENCE.md).
+- PR #83 (merged at `d78ad1c`): CI finished **12/12 successful** before merge. The follow-up authorization-binding PR runs its own CI; check its checks page at push time.
+- Public URLs: PR #83 200 and merged at `d78ad1c`; profile PR #3 merged; canonical Lens 200; canonical `verify-receipt.html` 200; fork release page 200; release zip SHA-256 matches published SHA256SUMS. `verify.steadywrk.app` does not resolve.
 
 ## 5. Honest gaps that keep this from “100x”
 
-1. Upstream write access and merge are required for the canonical repo to contain any of this.
+1. Resolved: PR #83 is merged into `Yousofalali/qat` main at `d78ad1c`, profile PR #3 is merged, and canonical Pages are live. An upstream Aegis preview release, canonical settings, social preview upload, package registries and launch posts remain open.
 2. Independent implementation/reproduction and external audit are absent.
 3. The evidence primitive covers regular-file content; the real world has network, process, message, payment and computer-use effects.
 4. Composition is post-hoc and unsigned; live pre-action aggregated policy is not implemented.
@@ -94,16 +98,16 @@
 
 These are in [`docs/WHY_QAT.md`](WHY_QAT.md) as the frontier agenda, with milestones and non-claims.
 
-## 6. What finishes “on Yousofalali main” (requires your auth)
+## 6. What remains after the merge (owner actions)
 
-Once this machine is authenticated as `Yousofalali` (or `gptdiamondsridge-gif` is given write access), these are the exact steps:
+**Already done:** PR #83 is merged into `Yousofalali/qat` main at `d78ad1c`; profile PR #3 is merged; canonical Pages are live at <https://yousofalali.github.io/qat/>. The pre-merge steps are kept below only for the record. The remaining owner-gated actions are repository settings, social preview upload (no API), an upstream Aegis preview release and registry publication. If automation is preferred, add `gptdiamondsridge-gif` as a collaborator with write access on `Yousofalali/qat`; I will not ask for or handle your password or 2FA.
 
 ```powershell
 # confirm identity and permission
 gh auth status
 gh api repos/Yousofalali/qat --jq '{permissions,default_branch}'
 
-# merge PR #83 after CI is green
+# already done: PR #83 merged at d78ad1c
 gh pr checks 83 -R Yousofalali/qat
 gh pr merge 83 -R Yousofalali/qat --squash --admin
 
@@ -118,15 +122,13 @@ gh release create v2.5.1-aegis-preview.2 -R Yousofalali/qat --target $sha --prer
   dist/release/qat-aegis-preview-win64.zip target/release/qat.exe `
   target/release/qat-probe.exe target/release/qat-oracle.exe dist/release/SHA256SUMS.txt
 
-# merge the profile PR after review
+# already done: profile PR #3 merged
 gh pr merge 3 -R Yousofalali/Yousofalali --squash --admin
 ```
 
-If you prefer to keep using a separate account for automation, add `gptdiamondsridge-gif` as a collaborator with write access on `Yousofalali/qat` and `Yousofalali/Yousofalali`; I can then run the steps above without needing your password. I will not ask for or handle your password or 2FA.
-
 ## 7. What I still need from you to do the blocked items
 
-1. **Yousofalali authentication** for upstream main/merge/settings/release/Pages and plugin marketplace submission.
+1. **Remaining owner actions:** repository social preview upload (GitHub Settings, no API), canonical repo settings, an upstream Aegis preview release (assets currently on the fork), and package/marketplace registry publication. PR #83 merge, profile PR and canonical Pages are already done.
 2. **Say if you want replies sent** from `usufmalkawi@gmail.com` (draft replies are in [`EMAIL_FEEDBACK.md`](EMAIL_FEEDBACK.md)); mailbox reading is done, sending is not. If you meant the `gpt.diamondsridge@gmail.com` handoff thread, point me at it and I’ll read that account specifically.
 3. **Explicit direction on press outreach** and approved quotes; the drafts are ready, nothing was sent.
 4. **Team names/roles/bios** if you want them published; I will not invent people or credentials.

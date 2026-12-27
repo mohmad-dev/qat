@@ -103,7 +103,7 @@ The public record available to this process identifies **Yousof Almalkawi** as f
 
 ## Assets and contacts
 
-- **Live:** <https://gptdiamondsridge-gif.github.io/qat/aegis.html>
+- **Live:** <https://yousofalali.github.io/qat/aegis.html>
 - **Code:** <https://github.com/Yousofalali/qat/pull/83> · **Profile:** <https://github.com/Yousofalali/Yousofalali/pull/3>
 - **Press kit:** [PRESS_KIT.md](PRESS_KIT.md) · **Claims:** [AEGIS_CLAIMS.md](../AEGIS_CLAIMS.md) · **GTM:** [GTM.md](GTM.md)
 - **Contact:** hello@steadywrk.app · <https://steadywrk.app/yousof>

@@ -4,7 +4,7 @@
 **Companion detail and full source list:** [research/14-bigcorp-battlefield.md](../research/14-bigcorp-battlefield.md) (88 sources).
 **QAT claim boundaries:** [AEGIS_CLAIMS.md](AEGIS_CLAIMS.md), [FRONTIER_STACK.md](FRONTIER_STACK.md).
 
-> **One paragraph.** Large vendors have shipped a great deal of agent identity, gateway, runtime-control and audit plumbing in 2026. Two IETF drafts anchor the authorization conversation: the **Workload Authorization Grant (WAG)** — adopted by WIMSE on 2026-12-22, public beta in Claude Tag and private beta in Claude Managed Agents — and the **Agent Passport** — an individual draft that binds an agent's key, controller and build digest, plus delegation receipts. Neither specifies an offline, recomputable receipt of what the agent actually changed. Neither do the named vendors' public docs, as far as we could find on 2026-12-27. That is the gap QAT works on — narrowly, for mediated file effects, with a research preview that is not audited.
+> **One paragraph.** Large vendors have shipped a great deal of agent identity, gateway, runtime-control and audit plumbing in 2026. Two IETF drafts anchor the authorization conversation: the **Workload Authorization Grant (WAG)** — adopted by WIMSE on 2026-12-22, public beta in Claude Tag and private beta in Claude Managed Agents — and the **Agent Passport** — an individual draft that binds an agent's key, controller and build digest, plus delegation receipts. Neither specifies an offline, recomputable receipt of what the agent actually changed. Neither do the named vendors' public docs, as far as we could find on 2026-12-27. That is the gap QAT works on — narrowly, for mediated file effects, with a research preview that is not audited. (Implementation update: QAT's Aegis receipt now has an **optional preview hash-only authorization binding** — a WAG-token or Agent Passport artifact digest plus unverified metadata; it does not validate tokens/passports or implement the full profile. See [AUTH_BINDING.md](AUTH_BINDING.md).)
 
 **This page is not an attack on any vendor or a claim that their products are insecure.** It compares evidence objects. Vendors change; verify current documentation before repeating any status. If you have a primary source that corrects something here, please open an issue or PR on the repo (see the end of this page).
 
@@ -100,8 +100,8 @@ Three questions, three different artifacts:
 
 | QAT has (implemented, in tree) | QAT lacks (do not claim) |
 |---|---|
-| A bounded command run in a trial copy; real regular-file content diff; before/after tree roots; effect root; policy verdict on observed effects; commit/rollback; signed `qat-aegis.bundle/1` | WAG-token hash or Agent Passport digest binding into the receipt — **C1 is not implemented** |
-| Native offline verifier with 14 checks; key-pinning support; self-consistent verification without a pinned key | A verified browser-native offline verifier: the Lens is **WIP per the brief**; do not put it in launch copy until independently checked |
+| A bounded command run in a trial copy; real regular-file content diff; before/after tree roots; effect root; policy verdict on observed effects; commit/rollback; signed `qat-aegis.bundle/1`; **optional preview** hash-only authorization digest (kind + SHA-256 + optional unverified metadata; strict verify flags; 48 Aegis tests, 22 unit + 15 integration + 11 composition) | **C1 is partial:** only the optional preview hash commitment exists. Mandatory binding, token/passport validation, nonce/expiry/DPoP context, issuer pinning and the full `qat-authorization-binding/1` / receipt-v2 profile are not implemented |
+| Native offline verifier with 14 checks (15 with the optional authorization binding); key-pinning support; self-consistent verification without a pinned key | A verified browser-native offline verifier: the Lens is **WIP per the brief**; do not put it in launch copy until independently checked |
 | Signed MCP `tools/call` decisions for routed calls; digest-only arguments/results; session proof | Coverage of unproxied tools, the agent's own shell, syscalls, network, process, payments, messages, screen actions |
 | Sijill hash-chained ledger, per-transaction proof, tamper-evidence tests; redacted-proof projection (unsigned, not encryption, not ZK) | Persistent Aegis ledger, cross-call Merkle chain, external anchor, witness network, TEE/hardware attestation, PQC |
 | Honest coverage statements and a public claim ledger | Independent verifier, external audit, formal assurance, SLSA/Sigstore provenance for QAT releases, published npm/PyPI/Action |
@@ -119,7 +119,7 @@ Three questions, three different artifacts:
 | **"WAG + Passport = Half a System."** | WAG is call-time workload authorization; Agent Passport is call-time identity/build/delegation; neither specifies observed-effect receipts | *"WAG + Agent Passport are the authorization half. Neither is post-execution proof. They are two standards, not a QAT product."* |
 | **"Optional signatures + heavy enterprise SIEM plumbing."** | Audit records are generally unsigned OTel/SIEM/audit logs by design; cryptographic material is used for authorization tokens and model proofs, not effect records | *"Vendor-hosted telemetry and audit trails are not portable signed receipts."* |
 | **"Zero post-execution proof once a short-lived token is used."** | Logs, traces and transcripts persist after token expiry; they are hosted/pipeline records, not portable receipts | *"Tokens expire. Logs remain, but they are not portable receipts. After the token, gateway and vendor are gone, can a third party recompute what changed?"* |
-| **"Mandatory post-action receipt binding to a WAG token hash or Agent Passport digest + browser-native offline verification."** | A coherent design direction; no such field in WAG/Agent Passport; QAT has not implemented the binding; browser verifier is WIP | *"Proposed next step, not shipped. QAT C1 fails today; we say so before asking anyone else."* |
+| **"Mandatory post-action receipt binding to a WAG token hash or Agent Passport digest + browser-native offline verification."** | A coherent design direction; no such field in WAG/Agent Passport; QAT has only an optional preview hash-only digest binding and no mandatory or validated binding; browser verifier is WIP | *"Proposed next step, not shipped. QAT C1 is partial today — optional preview hash only; we say so before asking anyone else."* |
 
 ---
 
@@ -131,7 +131,7 @@ We will update this page, and say so plainly, if any of these happens:
 2. WAG, Agent Passport, NOA/SCITT or MCP adds a binding from authorization context or build identity to observed outcomes.
 3. An independent verifier or auditor accepts a vendor's effect receipt, or publishes a comparison that beats QAT's object.
 4. A vendor or standards editor sends a primary-source correction to any status, date or capability here.
-5. QAT's own gaps close: WAG/Passport binding lands, an independent verifier reproduces the bundle, an external audit is done, or an anchor/witness ships.
+5. QAT's own gaps close: the full WAG/Agent Passport binding lands (only the optional preview hash binding exists today), an independent verifier reproduces the bundle, an external audit is done, or an anchor/witness ships.
 
 We will not use this page to claim that a named vendor is insecure, that "all competitors are blind", that QAT is "first", "only" or "best", or that any vendor has endorsed, partnered with or evaluated QAT.
 
