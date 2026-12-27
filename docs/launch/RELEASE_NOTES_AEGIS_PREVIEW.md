@@ -1,4 +1,4 @@
-# QAT Aegis preview 1 — release notes
+# QAT Aegis preview 2 — release notes
 
 **Tag:** `v2.5.1-aegis-preview.2` · **Status:** pre-release / research preview, **not production-ready**  
 **Live Proof Theatre:** https://gptdiamondsridge-gif.github.io/qat/aegis.html · **PR:** https://github.com/Yousofalali/qat/pull/83

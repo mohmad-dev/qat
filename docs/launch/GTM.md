@@ -41,7 +41,7 @@
 - [ ] **Profile PR** — update the profile portfolio PR with the Proof Theatre screenshot, the three-weapons block and links to the branch/PR; keep the existing identity/contact facts unchanged.
 - [ ] **Discovery files** — `docs/sitemap.xml` includes `aegis.html`; `docs/aegis.html` has OpenGraph/Twitter/JSON-LD; root `llms.txt` and `docs/llms-full.txt` have an Aegis preview section; `README.md` leads with proof-of-effect and the Lens image.
 - [ ] **Plugin path** — validated `.claude-plugin` marketplace + skill; submit to the official Claude plugin marketplace only through an authorized owner channel and after the upstream PR lands. Keep the pre-release caveat.
-- [x] **Pre-release artifact** — published `v2.5.1-aegis-preview.1` on the fork with the Windows zip, `qat.exe`, `qat-probe.exe`, `qat-oracle.exe` and `SHA256SUMS.txt`; clearly labelled pre-release, not production.
+- [x] **Pre-release artifact** — published `v2.5.1-aegis-preview.2` on the fork with the Windows zip (composition included), `qat.exe`, `qat-probe.exe`, `qat-oracle.exe` and `SHA256SUMS.txt`; clearly labelled pre-release, not production.
 
 ## 3. Launch sequence (14 days)
 
@@ -135,6 +135,7 @@
 ## 8. Current blockers (honest)
 
 - Upstream `Yousofalali/qat` write/admin is not available from the local `gptdiamondsridge-gif` token; push/PR must come from the fork, and upstream settings/release/Pages need an owner/maintainer session.
+- First-impression feedback from Lekan Dennis is addressed in the repo (top-of-README quick start + `docs/assets/aegis/social-preview-1280x640.png`); the GitHub Settings → Social preview upload still needs the repository owner because GitHub exposes no API for it.
 - The fork Pages live URL is verified (`https://gptdiamondsridge-gif.github.io/qat/aegis.html`); the upstream `yousofalali.github.io/qat/aegis.html` path will exist only after merge/upstream Pages build.
 - The public Aegis spec and Lens copy are being reconciled with the post-red-team verifier semantics; label the branch as preview.
 - No independent reproduction, external audit, press coverage, design partner or revenue exists yet. The launch is inviting those, not announcing them.

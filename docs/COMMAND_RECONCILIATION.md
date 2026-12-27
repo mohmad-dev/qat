@@ -45,9 +45,9 @@
 | Portfolio | Profile PR #3 updated multiple times; screenshot, three-weapons block, live Lens, PR, release | **Open PR; not merged** |
 | GitHub settings / “unlock repo” | `scripts/github/unlock-repo.ps1` (dry-run + apply modes), `docs/launch/GITHUB_UNLOCK.md`; dry run confirmed owner-only blockers | **Not applied — active token has no admin/write** |
 | Integrations | `docs/INTEGRATIONS.md`; `qat proxy-http` + `qat wrap` support for narrow HTTP entries; Claude plugin + skill; `.claude-plugin/marketplace.json`; `claude plugin validate .` passes | **In tree; plugin marketplace submission not done (owner-only)** |
-| Release / artifacts | Fork pre-release `v2.5.1-aegis-preview.1` with Windows zip, three binaries, SHA256SUMS; zip checksum verified against downloaded asset; live Pages | **Fork pre-release only; upstream release not created** |
+| Release / artifacts | Fork pre-releases `v2.5.1-aegis-preview.1` and `.2` (`.2` includes composition) with Windows zip, three binaries, SHA256SUMS; `.1` zip checksum verified after download; live Pages | **Fork pre-release only; upstream release not created** |
 | Visibility / GTM | `docs/launch/GTM.md` (sequence, hooks, SEO, objection handling, guardrails); live Lens; fork topics/description; sitemap; llms.txt/llms-full; social metadata; visual tour GIF | **Executed on fork; no external posts/emails sent** |
-| Emails on `usufmalkawi@gmail.com` | No mailbox access exists in this session; I did not read or send any email | **Not done — needs mailbox access/forwarding** |
+| Emails on `usufmalkawi@gmail.com` | Authorized via the logged-in Opera Gmail session; read the two relevant QAT threads (Lekan Dennis, Jon Geater); no message calling the repo a “complete joke” found; no replies sent | [`EMAIL_FEEDBACK.md`](EMAIL_FEEDBACK.md) · **read, no replies sent** |
 | “All of it from main repo” | Branch/PR opened from fork into `Yousofalali/qat`; release/Pages/metadata only on fork because of auth | **Blocked as above; no main push** |
 
 ### Roleplay and boundary requests
@@ -67,7 +67,7 @@
 - No metadata/xattr/mode effect schema; no Unix commit ancestor lock; no crash-atomic commit/journal; no typed network/process/message/payment/computer-use effects.
 - No persistent Aegis ledger, external anchor, witness network, TEE attestation, PQ signatures, or independent verifier implementation.
 - No production/audit/insurance/SLA/CVE/CNA/IETF claim; no revenue, customers or endorsements.
-- No upstream main push, settings, release, Pages or marketplace submission; no email access; no press outreach sent.
+- No upstream main push, settings, release, Pages or marketplace submission; no press outreach sent. Emails were read only for QAT feedback; no replies sent.
 - No “years skipped” magic. The research memos name the hard problems; implementation remains incremental and must survive review.
 
 ## 4. Current verification snapshot
@@ -110,8 +110,8 @@ pwsh -File scripts/github/unlock-repo.ps1 -Apply
 
 # publish the upstream pre-release with the same assets
 $sha = (git -C C:\Users\khaled\qat rev-parse HEAD).Trim()
-gh release create v2.5.1-aegis-preview.1 -R Yousofalali/qat --target $sha --prerelease `
-  --title "QAT Aegis preview 1 — proof-of-effect kernel (Windows x64)" `
+gh release create v2.5.1-aegis-preview.2 -R Yousofalali/qat --target $sha --prerelease `
+  --title "QAT Aegis preview 2 — proof-of-effect + composition (Windows x64)" `
   --notes-file docs/launch/RELEASE_NOTES_AEGIS_PREVIEW.md `
   dist/release/qat-aegis-preview-win64.zip target/release/qat.exe `
   target/release/qat-probe.exe target/release/qat-oracle.exe dist/release/SHA256SUMS.txt
@@ -125,6 +125,6 @@ If you prefer to keep using a separate account for automation, add `gptdiamondsr
 ## 7. What I still need from you to do the blocked items
 
 1. **Yousofalali authentication** for upstream main/merge/settings/release/Pages and plugin marketplace submission.
-2. **Mailbox access or forwarded email content** if you want replies/outreach; I will not probe credentials or access mail without it.
+2. **Say if you want replies sent** from `usufmalkawi@gmail.com` (draft replies are in [`EMAIL_FEEDBACK.md`](EMAIL_FEEDBACK.md)); mailbox reading is done, sending is not. If you meant the `gpt.diamondsridge@gmail.com` handoff thread, point me at it and I’ll read that account specifically.
 3. **Explicit direction on press outreach** and approved quotes; the drafts are ready, nothing was sent.
 4. **Team names/roles/bios** if you want them published; I will not invent people or credentials.

@@ -29,13 +29,13 @@ The Rust workspace already contains a signed Agent Flight Recorder, default-deny
 - **Oracle** — `human.escalate_signed` over MCP: a named operator’s Ed25519 decision bound to one exact action, risk tier and expiry.
 - **Lens** — the browser Proof Theatre that replays the evidence and invites you to forge it.
 
-**Start here:** `qat aegis demo` · [Overview](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis-overview.html) · [Architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md) · [Proof-of-effect guide](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS.md) · [Claim ledger](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_CLAIMS.md) · [Browser Lens](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html) · [Install](https://github.com/Yousofalali/qat/blob/main/docs/INSTALL.md)
+**Start here:** `qat aegis demo` · [White paper](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/whitepaper.html) · [Overview](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis-overview.html) · [Architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md) · [Claim ledger](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_CLAIMS.md) · [Browser Lens](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html) · [Install](https://github.com/Yousofalali/qat/blob/main/docs/INSTALL.md)
 
 **Review the preview:** [QAT PR #83 — Aegis proof-of-effect, Lens, Probe, Oracle and evidence engine](https://github.com/Yousofalali/qat/pull/83).
 
 **Live demo (no install, nothing uploaded):** [Watch the trial. Then check the proof. — QAT Proof Theatre](https://gptdiamondsridge-gif.github.io/qat/aegis.html).
 
-**Windows x64 preview build:** [QAT Aegis preview 1](https://github.com/gptdiamondsridge-gif/qat/releases/tag/v2.5.1-aegis-preview.1) (zip + binaries + SHA256SUMS).
+**Windows x64 preview build:** [QAT Aegis preview 2](https://github.com/gptdiamondsridge-gif/qat/releases/tag/v2.5.1-aegis-preview.2) (zip with composition + binaries + SHA256SUMS).
 
 The research behind the next step is public too: [Pliny the Liberator, BT6 and the Fable 5 evidence dispute](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/research/11-pliny-liberation.md), and the [design brief for Trust Receipts for AI red-team claims](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AI_REDTEAM_EVIDENCE.md). The first build’s adversarial review found four critical Windows issues; all four reproduced exploits are blocked in the current tree, and the [remediation and residual risks](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/research/08-aegis-redteam-remediation.md) are published.
 
