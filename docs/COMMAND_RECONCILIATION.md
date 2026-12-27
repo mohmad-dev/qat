@@ -75,7 +75,7 @@
 - `qat-aegis`: 46 tests pass on Windows (21 unit + 14 integration + 11 composition), lockfile respected.
 - `aegis_browser.mjs`: 40/40 checks pass with local Playwright; live Lens assets 200; headless screenshot shows Sijill VERIFIED and 15 checks passed.
 - `qat-oracle`: 47 checks; `qat-probe`: 36 tests; evidence engine: 56 tests; `qat-cli --lib`: 137 tests; `qat-cli --test proxy_http`: 5 tests; `proxy_demo`: 13 tests with example built.
-- Evidence bundle on clean `26a2bbe`? The bundle recorded `26522c8` clean with 46 tests and gate PASS; `verify --check-source` passes on the current tree because only docs/launch files changed after.
+- Evidence bundle rebuilt from clean `ea501bd` (merged with upstream v2.5.1) with 46 Aegis tests and gate PASS; `verify --check-source` passes on the current tree. Manifest SHA-256 and receipt IDs are recorded in [`RELEASE_EVIDENCE.md`](RELEASE_EVIDENCE.md).
 - CI on `26a2bbe`: claims-register, evidence/WASM, verifier conformance, Linux type-check and changelog pass; workspace/Linux x64/Flutter/bench jobs were still pending at last check. Recheck `gh pr checks 83`.
 - Public URLs: PR #83 200; profile PR #3 200; live Lens 200; fork release page 200; release zip SHA-256 matches published SHA256SUMS.
 
