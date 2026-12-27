@@ -3,7 +3,7 @@
 **Status:** draft for review · 2026-12-27 · nothing in this kit has been distributed  
 **Canonical repo:** <https://github.com/Yousofalali/qat> · **PR #83 merged at `d78ad1c`:** <https://github.com/Yousofalali/qat/pull/83>  
 **Live Proof Theatre (canonical Pages):** <https://yousofalali.github.io/qat/aegis.html> · **verify-receipt:** <https://yousofalali.github.io/qat/verify-receipt.html>  
-**Preview assets (fork):** <https://github.com/gptdiamondsridge-gif/qat/releases> — no upstream preview release exists  
+**Release:** <https://github.com/Yousofalali/qat/releases/tag/v2.6.0> — `qat-v2.6.0-windows-x64.zip` and `SHA256SUMS.txt` on the canonical repo  
 **Media/contact:** hello@steadywrk.app · <https://steadywrk.app/yousof>
 
 > Read [`docs/AEGIS_CLAIMS.md`](../AEGIS_CLAIMS.md) before publishing anything. If a sentence is not supported there, do not print it.
@@ -84,7 +84,7 @@ Yousof works across low-level systems, Rust/C++/Python, deterministic policy, ev
 1. Owner reviews `docs/AEGIS_CLAIMS.md`, `PRESS_RELEASE.md` and this kit.
 2. Choose the target category: AI/agent security, developer tools, open-source systems, Jordan/MENA tech.
 3. Prepare one tailored pitch with the live Lens, one screenshot/GIF, the PR, and a concrete news hook.
-4. Send only from an owner-authorized mailbox. Do not scrape addresses or mass-mail. No embargo or exclusive is promised unless the owner confirms it.
+4. Send only from an owner-controlled email address. Do not scrape addresses or mass-mail. No embargo or exclusive is promised unless the owner confirms it.
 5. Log every outgoing message and answer fact-check questions from the claim ledger.
 
 Nothing has been sent; this kit is preparation.
