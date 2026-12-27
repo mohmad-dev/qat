@@ -75,7 +75,7 @@ status labels, not claimed coverage.
 - `qat aegis demo` commits an allowed two-effect transaction and rolls back a
   blocked one on Windows AppContainer; both bundles verify under their
   generated demo keys (same-key self-consistency, not an out-of-band pin).
-- The Aegis crate has 35 tests on Windows (21 unit + 14 integration) at the
+- The Aegis crate has 46 tests on Windows (21 unit + 14 integration + 11 composition) at the
   time of this draft, covering allowed commit, blocked rollback, dry-run,
   deletion, command failure, timeout, tamper detection, commit refusal without
   confinement, confined/unconfined honesty, ADS refusal, and workspace/home/

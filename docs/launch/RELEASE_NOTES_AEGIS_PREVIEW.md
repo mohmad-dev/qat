@@ -73,7 +73,7 @@ Treat this as an attack surface for review, not as a boundary for consequential 
 
 ## Tests reported for this preview
 
-- `qat-aegis`: **35 passed** on Windows (21 unit + 14 integration).
+- `qat-aegis`: **46 passed** on Windows (21 unit + 14 integration + 11 composition).
 - Lens: **40 passed** (28 Node/WASM/Rust-differential + 12 headless Chromium); live pages verified with sample/WASM assets returning 200.
 - Oracle: **47 checks**; Probe: **35 tests**; evidence engine: **56 tests**; CLI library: **128 tests**; `proxy_http`: **5 end-to-end tests**.
 - Release smoke: `qat.exe` verifies the tracked allowed bundle; `qat.exe aegis demo` produced and verified both bundles.
