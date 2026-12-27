@@ -1,0 +1,25 @@
+# Launch package — drafts, not published
+
+Nothing in this folder has been posted, emailed or submitted. The owner must
+approve any external action (release announcement, social post, marketplace
+submission, partner or lab contact).
+
+| File | What it is |
+|---|---|
+| [MANIFESTO.md](MANIFESTO.md) | The thesis: intent is a claim, effect is evidence; the recourse equation |
+| [PRESS_RELEASE.md](PRESS_RELEASE.md) | Draft release, with quote pending approval |
+| [ANTHROPIC_BRIEF.md](ANTHROPIC_BRIEF.md) | Technical brief and concrete pilot ask for frontier-lab reviewers |
+| [LAUNCH_KIT.md](LAUNCH_KIT.md) | HN, X/Mastodon, LinkedIn drafts; proof points; do-not-say list |
+| [GITHUB_UNLOCK.md](GITHUB_UNLOCK.md) | Read-only audit of repository surfaces and owner-only actions; links the dry-run script |
+| [DESIGN_PARTNERS.md](DESIGN_PARTNERS.md) | Pilot offer for gateways, harnesses, managers, web tools, red teams, insurers |
+| [LAUNCH_FILM.md](LAUNCH_FILM.md) | Bloodshot-style code-first film concept, storyboard only |
+| [BUSINESS_MODEL.md](BUSINESS_MODEL.md) | Free core + paid Oracle/Witness/enterprise/insurance path; hypotheses, not revenue |
+| [AQABA.md](AQABA.md) | Aqaba/Jordan positioning, Bench OS and the regional trust opportunity |
+| [YOUSOF_PROFILE_README.md](YOUSOF_PROFILE_README.md) | Draft GitHub profile README; opened as a separate PR to the profile repo |
+| [GTM.md](GTM.md) | Launch sequence, channel hooks, SEO/discovery checklist, objection handling and visibility guardrails |
+
+**Related:** [proof-of-effect architecture](../AEGIS_ARCHITECTURE.md) ·
+[AI red-team evidence brief](../AI_REDTEAM_EVIDENCE.md) ·
+[repo hunt and competitive teardown](../../research/10-repo-hunt.md) ·
+[Pliny the Liberator / Fable 5 research](../../research/11-pliny-liberation.md) ·
+[strategy and moat](../../research/06-strategy-and-moat.md).
