@@ -1,6 +1,6 @@
 # QAT Aegis preview 1 — release notes
 
-**Tag:** `v2.5.1-aegis-preview.1` · **Status:** pre-release / research preview, **not production-ready**  
+**Tag:** `v2.5.1-aegis-preview.2` · **Status:** pre-release / research preview, **not production-ready**  
 **Live Proof Theatre:** https://gptdiamondsridge-gif.github.io/qat/aegis.html · **PR:** https://github.com/Yousofalali/qat/pull/83
 
 > **Intent is a claim. Effect is evidence.**
@@ -13,6 +13,7 @@ This is the first packaged preview of the QAT Aegis layer: a proof-of-effect ker
 - **Proof Theatre** — live browser Lens: WASM Sijill verifier + independent WebCrypto recomputation; 15 checks on the sample and a forgery lab.
 - **Probe** — deterministic, authorized MCP proof-of-finding with canary-effect oracle and redacted PoF.
 - **Oracle** — signed human escalation over MCP (`human.escalate_signed`) with separate service/operator keys, risk tiers and expiry.
+- **Aegis Compose** — `qat aegis compose`: verify multiple bundles, count only committed transactions, aggregate effects across agents/sessions and enforce cumulative file/byte/actor/transaction/duplicate policy. Deterministic report; not yet a signed proof or live gate.
 - **Remote MCP gate** — `qat proxy-http` (ported from PR #22) + `qat wrap` support for narrow Streamable-HTTP entries.
 - **Evidence engine** — claims-as-code, signed receipts, deterministic changelog; clean-tree bundle `docs/release-evidence/aegis-preview/` (5/5 checks, 4/4 claims, self-consistent demo key).
 
@@ -74,9 +75,10 @@ Treat this as an attack surface for review, not as a boundary for consequential 
 ## Tests reported for this preview
 
 - `qat-aegis`: **46 passed** on Windows (21 unit + 14 integration + 11 composition).
+- Composition CLI smoke: two committed bundles → 4 effects / 156 B / duplicate paths reported; blocked bundle listed but not counted.
 - Lens: **40 passed** (28 Node/WASM/Rust-differential + 12 headless Chromium); live pages verified with sample/WASM assets returning 200.
 - Oracle: **47 checks**; Probe: **35 tests**; evidence engine: **56 tests**; CLI library: **128 tests**; `proxy_http`: **5 end-to-end tests**.
-- Release smoke: `qat.exe` verifies the tracked allowed bundle; `qat.exe aegis demo` produced and verified both bundles.
+- Release smoke: `qat.exe` verifies the tracked allowed bundle; `qat.exe aegis demo` produced and verified both bundles; `qat.exe aegis compose` aggregates two committed bundles.
 
 ## Not claimed
 

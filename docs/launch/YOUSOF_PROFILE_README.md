@@ -19,7 +19,7 @@ bounded trial → real-effect diff → policy verdict → commit/rollback → si
 The Rust workspace already contains a signed Agent Flight Recorder, default-deny capability scopes, an MCP firewall, OS confinement (Windows AppContainer/Job Object, Linux Landlock/seccomp), deterministic policy, replay and offline `.qat-proof` bundles. The new **QAT Aegis** layer adds proof-of-effect receipts and a browser Lens that recomputes the evidence; **QAT Oracle** adds signed human escalation; **QAT Probe** adds deterministic MCP proof-of-finding.
 
 <p align="center">
-  <a href="https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html"><img src="https://raw.githubusercontent.com/gptdiamondsridge-gif/qat/feat/aegis-omega/docs/assets/aegis/proof-theatre-stage.png" width="860" alt="QAT Aegis Proof Theatre — replaying a trial effect by effect, with independent browser verification" /></a>
+  <a href="https://gptdiamondsridge-gif.github.io/qat/aegis.html"><img src="https://raw.githubusercontent.com/gptdiamondsridge-gif/qat/feat/aegis-omega/docs/assets/aegis/aegis-tour.gif" width="860" alt="Animated tour of the QAT Aegis Proof Theatre: the thesis, effect timeline, tampered twin rejection and forgery lab" /></a>
 </p>
 
 **Three weapons, one witness:**
@@ -29,7 +29,7 @@ The Rust workspace already contains a signed Agent Flight Recorder, default-deny
 - **Oracle** — `human.escalate_signed` over MCP: a named operator’s Ed25519 decision bound to one exact action, risk tier and expiry.
 - **Lens** — the browser Proof Theatre that replays the evidence and invites you to forge it.
 
-**Start here:** `qat aegis demo` · [Architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md) · [Proof-of-effect guide](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS.md) · [Browser Lens](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html) · [Install](https://github.com/Yousofalali/qat/blob/main/docs/INSTALL.md)
+**Start here:** `qat aegis demo` · [Overview](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis-overview.html) · [Architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md) · [Proof-of-effect guide](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS.md) · [Claim ledger](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_CLAIMS.md) · [Browser Lens](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html) · [Install](https://github.com/Yousofalali/qat/blob/main/docs/INSTALL.md)
 
 **Review the preview:** [QAT PR #83 — Aegis proof-of-effect, Lens, Probe, Oracle and evidence engine](https://github.com/Yousofalali/qat/pull/83).
 

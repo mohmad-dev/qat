@@ -17,8 +17,14 @@ submission, partner or lab contact).
 | [AQABA.md](AQABA.md) | Aqaba/Jordan positioning, Bench OS and the regional trust opportunity |
 | [YOUSOF_PROFILE_README.md](YOUSOF_PROFILE_README.md) | Draft GitHub profile README; opened as a separate PR to the profile repo |
 | [GTM.md](GTM.md) | Launch sequence, channel hooks, SEO/discovery checklist, objection handling and visibility guardrails |
+| [PRESS_KIT.md](PRESS_KIT.md) | Boilerplate, founder bio, verified facts, visual assets, story angles and do-not-print list |
+| [STEADYWORK.md](STEADYWORK.md) | STEADYWORK narrative, website copy, principles, engagement models and Aqaba positioning |
+| [RELEASE_NOTES_AEGIS_PREVIEW.md](RELEASE_NOTES_AEGIS_PREVIEW.md) | Preview release notes used for the fork pre-release |
 
 **Related:** [proof-of-effect architecture](../AEGIS_ARCHITECTURE.md) ·
+[Aegis overview](../aegis-overview.html) · [claim ledger](../AEGIS_CLAIMS.md) ·
+[why QAT matters](../WHY_QAT.md) · [command reconciliation](../COMMAND_RECONCILIATION.md) ·
+[composition](../COMPOSITION.md) ·
 [AI red-team evidence brief](../AI_REDTEAM_EVIDENCE.md) ·
 [repo hunt and competitive teardown](../../research/10-repo-hunt.md) ·
 [Pliny the Liberator / Fable 5 research](../../research/11-pliny-liberation.md) ·
