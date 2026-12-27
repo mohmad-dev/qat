@@ -36,7 +36,7 @@
 ## 2. Owned surfaces (do these first)
 
 - [ ] **Fork/branch push** (`feat/aegis-omega`) and a reviewable PR to `Yousofalali/qat` with tests, limitations, screenshots, demo commands and the red-team remediation table.
-- [ ] **Live Lens** — enable GitHub Pages on the fork (or on upstream once a maintainer can publish) so `aegis.html` is clickable. Verify the exact URL with a real request before posting it.
+- [x] **Live Lens** — enabled GitHub Pages on the fork from `feat/aegis-omega/docs`; verified `https://gptdiamondsridge-gif.github.io/qat/aegis.html` returns 200 and renders the sample/WASM in headless Chromium (Sijill verified, 15 independent checks passed). Re-verify after a maintainer publishes upstream Pages.
 - [ ] **Fork repo metadata** — description and topics (`aegis`, `ai-agents`, `proof-of-effect`, `agent-security`, `mcp`, `verifiable-ai`, `rust`, `sandbox`). These are discovery surfaces on GitHub.
 - [ ] **Profile PR** — update the profile portfolio PR with the Proof Theatre screenshot, the three-weapons block and links to the branch/PR; keep the existing identity/contact facts unchanged.
 - [ ] **Discovery files** — `docs/sitemap.xml` includes `aegis.html`; `docs/aegis.html` has OpenGraph/Twitter/JSON-LD; root `llms.txt` and `docs/llms-full.txt` have an Aegis preview section; `README.md` leads with proof-of-effect and the Lens image.
@@ -135,6 +135,6 @@
 ## 8. Current blockers (honest)
 
 - Upstream `Yousofalali/qat` write/admin is not available from the local `gptdiamondsridge-gif` token; push/PR must come from the fork, and upstream settings/release/Pages need an owner/maintainer session.
-- The live URL does not exist yet; do not post it until verified.
+- The fork Pages live URL is verified (`https://gptdiamondsridge-gif.github.io/qat/aegis.html`); the upstream `yousofalali.github.io/qat/aegis.html` path will exist only after merge/upstream Pages build.
 - The public Aegis spec and Lens copy are being reconciled with the post-red-team verifier semantics; label the branch as preview.
 - No independent reproduction, external audit, press coverage, design partner or revenue exists yet. The launch is inviting those, not announcing them.

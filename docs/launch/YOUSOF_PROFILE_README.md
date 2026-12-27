@@ -31,6 +31,10 @@ The Rust workspace already contains a signed Agent Flight Recorder, default-deny
 
 **Start here:** `qat aegis demo` · [Architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md) · [Proof-of-effect guide](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS.md) · [Browser Lens](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html) · [Install](https://github.com/Yousofalali/qat/blob/main/docs/INSTALL.md)
 
+**Review the preview:** [QAT PR #83 — Aegis proof-of-effect, Lens, Probe, Oracle and evidence engine](https://github.com/Yousofalali/qat/pull/83).
+
+**Live demo (no install, nothing uploaded):** [Watch the trial. Then check the proof. — QAT Proof Theatre](https://gptdiamondsridge-gif.github.io/qat/aegis.html).
+
 The research behind the next step is public too: [Pliny the Liberator, BT6 and the Fable 5 evidence dispute](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/research/11-pliny-liberation.md), and the [design brief for Trust Receipts for AI red-team claims](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AI_REDTEAM_EVIDENCE.md). The first build’s adversarial review found four critical Windows issues; all four reproduced exploits are blocked in the current tree, and the [remediation and residual risks](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/research/08-aegis-redteam-remediation.md) are published.
 
 If you run agents in production, I want to hear how you would attack this. If it cannot survive your red team, the claim is not ready.
