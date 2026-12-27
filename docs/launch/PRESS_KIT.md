@@ -1,9 +1,9 @@
 # QAT Aegis — press kit
 
 **Status:** draft for review · 2026-12-27 · nothing in this kit has been distributed  
-**Canonical repo:** <https://github.com/Yousofalali/qat> · **PR:** <https://github.com/Yousofalali/qat/pull/83>  
-**Live Proof Theatre:** <https://gptdiamondsridge-gif.github.io/qat/aegis.html>  
-**Preview assets:** <https://github.com/gptdiamondsridge-gif/qat/releases>  
+**Canonical repo:** <https://github.com/Yousofalali/qat> · **PR #83 merged at `d78ad1c`:** <https://github.com/Yousofalali/qat/pull/83>  
+**Live Proof Theatre (canonical Pages):** <https://yousofalali.github.io/qat/aegis.html> · **verify-receipt:** <https://yousofalali.github.io/qat/verify-receipt.html>  
+**Preview assets (fork):** <https://github.com/gptdiamondsridge-gif/qat/releases> — no upstream preview release exists  
 **Media/contact:** hello@steadywrk.app · <https://steadywrk.app/yousof>
 
 > Read [`docs/AEGIS_CLAIMS.md`](../AEGIS_CLAIMS.md) before publishing anything. If a sentence is not supported there, do not print it.
@@ -38,22 +38,24 @@ Yousof works across low-level systems, Rust/C++/Python, deterministic policy, ev
 
 | Fact | Evidence |
 |---|---|
-| Aegis test suite: **46 passed** on Windows (21 unit + 14 integration + 11 composition) | `cargo test -p qat-aegis --locked`; evidence bundle receipt |
+| Aegis test suite: **48 passed** on Windows (22 unit + 15 integration + 11 composition) | `cargo test -p qat-aegis --locked`; claim ledger |
+| Optional preview authorization binding: hash-only `qat-aegis.authorization-binding/1` (`kind` `wag-token`/`agent-passport`, SHA-256 `digest`, optional unverified `action_id`/`issuer`); covered by receipt id, transaction node and Sijill proof; 14 checks unbound / 15 bound; strict verify flags. **C1 is partial:** token/passport validation, DPoP, nonce/expiry, issuer pinning and the full `qat-authorization-binding/1` / receipt-v2 profile are not implemented | `docs/AUTH_BINDING.md`; `crates/qat-aegis/src/receipt.rs`, `verify.rs` |
 | Browser Lens: **40 checks pass** (28 Node/WASM/Rust-differential + 12 headless Chromium) | `tests/aegis_browser.mjs`; run log |
-| Live Proof Theatre: sample loads; Sijill WASM verifies; **15 independent checks pass**; forgeries rejected | <https://gptdiamondsridge-gif.github.io/qat/aegis.html>; screenshot |
+| Live Proof Theatre: sample loads; Sijill WASM verifies; **15 independent checks pass**; forgeries rejected | <https://yousofalali.github.io/qat/aegis.html>; screenshot |
+| Canonical Pages live: Lens, `verify-receipt`, whitepaper and attack range return 200; `verify-receipt` is hosted there (`verify.steadywrk.app` still does not resolve) | <https://yousofalali.github.io/qat/>; verified 2026-12-27 |
 | Oracle: **47 checks**; Probe: **36 tests**; evidence engine: **56 tests**; CLI lib: **137 tests**; proxy-http: **5 end-to-end tests** | repo commands; reports |
-| Signed preview evidence bundle: **5/5 checks, 4/4 claims, gate PASS**, clean source tree | `docs/release-evidence/aegis-preview/`; `docs/RELEASE_EVIDENCE.md` |
+| Signed preview evidence bundle (built at `ea501bd`, 46 Aegis tests): **5/5 checks, 4/4 claims, gate PASS** at that commit. Not yet rebuilt for the optional preview binding | `docs/release-evidence/aegis-preview/`; `docs/RELEASE_EVIDENCE.md` |
 | Four critical Windows red-team findings fixed; original exploits rerun and blocked | `research/08-aegis-redteam.md`; `research/08-aegis-redteam-remediation.md` |
 | Preview Windows binaries published on the fork with SHA-256 checksums; zip checksum verified after download | fork pre-release page |
 | Research includes primary-source-graded Pliny/BT6/Fable 5 analysis | `research/11-pliny-liberation.md` |
 
 ## Visual assets
 
-- **Live Proof Theatre:** <https://gptdiamondsridge-gif.github.io/qat/aegis.html>
-- **White paper:** `docs/whitepaper.html` (the hundredfold thesis, architecture, security review, falsifiers and roadmap)
+- **Live Proof Theatre:** <https://yousofalali.github.io/qat/aegis.html>
+- **White paper:** `docs/whitepaper.html` · <https://yousofalali.github.io/qat/whitepaper.html> (the hundredfold thesis, architecture, security review, falsifiers and roadmap)
 - **Hero / stage / tampered / forgery-lab / mobile screenshots:** `docs/assets/aegis/proof-theatre-*.png`
 - **Animated tour (real screenshots):** `docs/assets/aegis/aegis-tour.gif`
-- **GitHub/social preview 1280×640:** `docs/assets/aegis/social-preview-1280x640.png` (upload via repo Settings → Social preview; GitHub has no REST endpoint for it)
+- **GitHub/social preview 1280×640:** `docs/assets/aegis/social-preview-1280x640.png` (upload via repo Settings → Social preview; GitHub has no REST endpoint for it; **not uploaded yet**)
 - **Brand mark / banner / favicon:** `assets/brand/`, `docs/logo.svg`, `docs/banner.png`, `docs/assets/brand/`
 - **Architecture:** `docs/AEGIS_ARCHITECTURE.md`; **draft spec:** `docs/specs/draft-almalkawi-qat-aegis-effect-receipts-00.md` (personal draft, not IETF)
 - **Security report + remediation:** `research/08-aegis-redteam.md`, `research/08-aegis-redteam-remediation.md`
@@ -71,6 +73,7 @@ Yousof works across low-level systems, Rust/C++/Python, deterministic policy, ev
 - Not audited; not a production boundary; no independent reproduction; no SLSA/insurance/certification.
 - No “unbreakable”, “best”, “#1”, “world-class”, “secure by design”, “production-ready”.
 - No “IETF standard”, “SCITT-conformant”, “CVE”, “CNA”, “severity rating”.
+- No claim of mandatory or validated token/passport binding, DPoP, nonce/expiry enforcement, issuer pinning or the full `qat-authorization-binding/1` / receipt-v2 profile. The optional preview binding is hash-only; C1 is **partial**.
 - No revenue, customer, valuation, funding, headcount, partnership, lab endorsement or investor claim.
 - No claim that Pliny, BT6, Anthropic, CSA, IETF or any lab endorses or works with QAT.
 - No claim that emails were read or press releases sent.

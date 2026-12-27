@@ -11,10 +11,10 @@
 | **Tagline** | **Intent is a claim. Effect is evidence.** |
 | **Ten-second pitch** | Gateways decide before an action; logs describe it afterwards. Neither proves what changed. QAT runs the action in a confined trial, observes the real effects, rules on them, commits or rolls back, and gives you a proof a stranger can recompute. |
 | **Proof in one command** | `qat aegis demo` → two signed bundles + browser Lens. |
-| **What we can prove today** | 46 Aegis tests on Windows; 40 Lens checks including headless Chromium and Rust/JS differential; 47 Oracle checks; 36 Probe tests; 56 evidence tests; 5 proxy-http end-to-end tests; signed proof-carrying changelog bundle. |
+| **What we can prove today** | **48 Aegis tests** on Windows (22 unit + 15 integration + 11 composition), including an **optional preview hash-only authorization binding** (kind + SHA-256 digest; C1 partial, no token/passport validation); 40 Lens checks including headless Chromium and Rust/JS differential; 47 Oracle checks; 36 Probe tests; 56 evidence tests; 5 proxy-http end-to-end tests; signed proof-carrying changelog bundle. |
 | **What we found and fixed** | Four critical Windows issues in the first build: commit ancestor swap, hidden NTFS alternate streams, over-broad program-directory ACL, `--home` inside the workspace. The original exploit scripts now fail. Residual limits are published. |
 | **The bigger thesis** | Agent actions need proof of effect. AI safety disputes need proof of claims. QAT is building the evidence layer for both. |
-| **What we do not claim** | Audited, production-ready, IETF standard, CVE/CNA authority, zero-knowledge, hardware-attested, insured, revenue, lab/BT6/Pliny endorsement. |
+| **What we do not claim** | Audited, production-ready, IETF standard, CVE/CNA authority, zero-knowledge, hardware-attested, insured, revenue, lab/BT6/Pliny endorsement, mandatory or validated token/passport binding, or the full authorization-binding profile. |
 
 **Messaging house**
 
@@ -35,13 +35,13 @@
 
 ## 2. Owned surfaces (do these first)
 
-- [ ] **Fork/branch push** (`feat/aegis-omega`) and a reviewable PR to `Yousofalali/qat` with tests, limitations, screenshots, demo commands and the red-team remediation table.
-- [x] **Live Lens** — enabled GitHub Pages on the fork from `feat/aegis-omega/docs`; verified `https://gptdiamondsridge-gif.github.io/qat/aegis.html` returns 200 and renders the sample/WASM in headless Chromium (Sijill verified, 15 independent checks passed). Re-verify after a maintainer publishes upstream Pages.
-- [ ] **Fork repo metadata** — description and topics (`aegis`, `ai-agents`, `proof-of-effect`, `agent-security`, `mcp`, `verifiable-ai`, `rust`, `sandbox`). These are discovery surfaces on GitHub.
-- [ ] **Profile PR** — update the profile portfolio PR with the Proof Theatre screenshot, the three-weapons block and links to the branch/PR; keep the existing identity/contact facts unchanged.
+- [x] **PR #83 merged** — merged into `Yousofalali/qat` main at `d78ad1c`, with tests, limitations, screenshots, demo commands and the red-team remediation table.
+- [x] **Live Lens** — canonical Pages are live at `https://yousofalali.github.io/qat/aegis.html` (also `verify-receipt.html`, `whitepaper.html`, `aegis-attack-range.html`); verified 200 on 2026-12-27; `verify-receipt` is hosted there. Fork Pages is retained as a preview mirror.
+- [x] **Fork repo metadata** — description and topics set on the fork (`aegis`, `ai-agents`, `proof-of-effect`, `agent-security`, `mcp`, `verifiable-ai`, `rust`, `sandbox`); canonical repo description and topics are also set.
+- [x] **Profile PR** — profile PR #3 merged; it carries the Proof Theatre screenshot, the three-weapons block and links, with the existing identity/contact facts unchanged.
 - [ ] **Discovery files** — `docs/sitemap.xml` includes `aegis.html`; `docs/aegis.html` has OpenGraph/Twitter/JSON-LD; root `llms.txt` and `docs/llms-full.txt` have an Aegis preview section; `README.md` leads with proof-of-effect and the Lens image.
 - [ ] **Plugin path** — validated `.claude-plugin` marketplace + skill; submit to the official Claude plugin marketplace only through an authorized owner channel and after the upstream PR lands. Keep the pre-release caveat.
-- [x] **Pre-release artifact** — published `v2.5.1-aegis-preview.2` on the fork with the Windows zip (composition included), `qat.exe`, `qat-probe.exe`, `qat-oracle.exe` and `SHA256SUMS.txt`; clearly labelled pre-release, not production.
+- [x] **Pre-release artifact** — published `v2.5.1-aegis-preview.2` on the fork with the Windows zip (composition included), `qat.exe`, `qat-probe.exe`, `qat-oracle.exe` and `SHA256SUMS.txt`; clearly labelled pre-release, not production. The preview release assets remain on the fork; no upstream preview release exists.
 
 ## 3. Launch sequence (14 days)
 
@@ -110,7 +110,7 @@
 - [ ] GitHub fork topics/description; PR title/body with keywords (`proof-of-effect`, `agent security`, `MCP`, `offline verification`, `sandbox`, `AI red team`).
 - [ ] Backlinks: profile PR, launch posts, relevant awesome-lists (only where the project genuinely fits; never spam), design-partner pages.
 - [ ] Image alt text on every screenshot; keep image sizes reasonable; use real screenshots only.
-- [ ] Ensure docs links resolve both on branch and after merge; use GitHub URLs until Pages is live.
+- [ ] Ensure docs links resolve on the canonical repo and canonical Pages; Pages are live, so use the canonical `https://yousofalali.github.io/qat/` URLs (a few OG/`og:url` tags still point at the fork and need a follow-up).
 
 ## 6. Objection handling
 
@@ -134,8 +134,8 @@
 
 ## 8. Current blockers (honest)
 
-- Upstream `Yousofalali/qat` write/admin is not available from the local `gptdiamondsridge-gif` token; push/PR must come from the fork, and upstream settings/release/Pages need an owner/maintainer session.
+- PR #83 is merged into `Yousofalali/qat` main at `d78ad1c`, the profile PR is merged, and canonical Pages are live. Remaining owner-gated items: repository settings, social preview upload, an upstream preview release (assets are on the fork), package/marketplace registries and launch posts.
 - First-impression feedback from Lekan Dennis is addressed in the repo (top-of-README quick start + `docs/assets/aegis/social-preview-1280x640.png`); the GitHub Settings → Social preview upload still needs the repository owner because GitHub exposes no API for it.
-- The fork Pages live URL is verified (`https://gptdiamondsridge-gif.github.io/qat/aegis.html`); the upstream `yousofalali.github.io/qat/aegis.html` path will exist only after merge/upstream Pages build.
+- The canonical Pages URL is live (`https://yousofalali.github.io/qat/aegis.html`; `verify-receipt.html` is hosted there). `verify.steadywrk.app` still does not resolve; the fork Pages URL is retained only as a preview mirror.
 - The public Aegis spec and Lens copy are being reconciled with the post-red-team verifier semantics; label the branch as preview.
 - No independent reproduction, external audit, press coverage, design partner or revenue exists yet. The launch is inviting those, not announcing them.
