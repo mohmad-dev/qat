@@ -1,5 +1,7 @@
 # Command reconciliation — every instruction, what exists, what is blocked
 
+> **Historical record (pre-v2.6.0).** This page records the state while the Aegis work was on PR #83. Aegis was merged and released in v2.6.0; current status is in [docs/releases/v2.6.0.md](releases/v2.6.0.md) and [docs/AEGIS_CLAIMS.md](AEGIS_CLAIMS.md). Statements below about the branch, `main`, fork releases and Pages describe the earlier state and are superseded.
+
 **As of:** 2026-12-27 (America/Chicago) · branch `feat/aegis-omega` @ `26a2bbe` · PR #83 · profile PR #3  
 **Purpose:** answer “what about everything else I commanded?” without hand-waving, and separate delivered work from claims, blockers and things I did not do.
 

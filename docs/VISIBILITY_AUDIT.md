@@ -1,5 +1,7 @@
 # QAT visibility audit — every layer, what is on, what is missing
 
+> **Historical audit (pre-v2.6.0).** The fork URLs and "preview" notes below describe the state before the merge. Aegis is in the v2.6.0 release and the docs are served from the canonical repository's Pages site; see [docs/releases/v2.6.0.md](releases/v2.6.0.md).
+
 **Date:** 2026-12-27 · **Scope:** repo, web, search/AI discovery, distribution, authority, conversion.  
 **Guardrail:** no personal attacks, no smear campaigns, no bought stars, no bots, no fake benchmarks/endorsements. The goal is to make the work legible and easy to verify, not to manufacture attention. Lekan Dennis’s feedback is treated as useful product feedback, not a target.
 

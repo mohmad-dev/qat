@@ -1,6 +1,6 @@
 # The Battlefield — what shipped, what is preview, and what is still missing
 
-**Status:** public research summary · **date and access date:** 2026-12-27 · **branch:** `feat/aegis-omega`.
+**Status:** public research summary · **date and access date:** 2026-12-27 · **baseline:** v2.6.0 (`main`).
 **Companion detail and full source list:** [research/14-bigcorp-battlefield.md](../research/14-bigcorp-battlefield.md) (88 sources).
 **QAT claim boundaries:** [AEGIS_CLAIMS.md](AEGIS_CLAIMS.md), [FRONTIER_STACK.md](FRONTIER_STACK.md).
 
