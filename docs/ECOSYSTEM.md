@@ -15,7 +15,7 @@
 
 **The one-line object:** QAT Aegis turns one bounded agent action into an **effect transaction**: a confined trial copy → an observed, content-addressed file-effect diff → a deterministic policy verdict → an optional commit with preconditions/rollback → a signed proof bundle a third party can recompute offline.
 
-**What is genuinely new here:** not another dashboard, scanner or policy engine. The object under test is the **recomputable receipt of an observed effect** (and, around it, proof-of-finding for MCP, signed human escalation, evidence-room packaging and a composition report). Adjacent categories are complements; see [§5](#5-where-qat-fits-category-map).
+**What is genuinely new here:** not another dashboard, scanner or policy engine. The object under test is the **recomputable receipt of an observed effect** (and, around it, proof-of-finding for MCP, signed human escalation, evidence-room packaging and a composition report). Adjacent categories are complements; see [§4](#4-where-qat-fits--category-map-primary-docs-no-head-to-head-has-been-run).
 
 **The category contrast (revised 2026-12-27 after [BATTLEFIELD.md](BATTLEFIELD.md) / [research/14](../research/14-bigcorp-battlefield.md)):**
 
