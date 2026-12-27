@@ -35,6 +35,8 @@ The Rust workspace already contains a signed Agent Flight Recorder, default-deny
 
 **Live demo (no install, nothing uploaded):** [Watch the trial. Then check the proof. — QAT Proof Theatre](https://gptdiamondsridge-gif.github.io/qat/aegis.html).
 
+**Windows x64 preview build:** [QAT Aegis preview 1](https://github.com/gptdiamondsridge-gif/qat/releases/tag/v2.5.1-aegis-preview.1) (zip + binaries + SHA256SUMS).
+
 The research behind the next step is public too: [Pliny the Liberator, BT6 and the Fable 5 evidence dispute](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/research/11-pliny-liberation.md), and the [design brief for Trust Receipts for AI red-team claims](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AI_REDTEAM_EVIDENCE.md). The first build’s adversarial review found four critical Windows issues; all four reproduced exploits are blocked in the current tree, and the [remediation and residual risks](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/research/08-aegis-redteam-remediation.md) are published.
 
 If you run agents in production, I want to hear how you would attack this. If it cannot survive your red team, the claim is not ready.

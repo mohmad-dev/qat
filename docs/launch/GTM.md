@@ -41,7 +41,7 @@
 - [ ] **Profile PR** — update the profile portfolio PR with the Proof Theatre screenshot, the three-weapons block and links to the branch/PR; keep the existing identity/contact facts unchanged.
 - [ ] **Discovery files** — `docs/sitemap.xml` includes `aegis.html`; `docs/aegis.html` has OpenGraph/Twitter/JSON-LD; root `llms.txt` and `docs/llms-full.txt` have an Aegis preview section; `README.md` leads with proof-of-effect and the Lens image.
 - [ ] **Plugin path** — validated `.claude-plugin` marketplace + skill; submit to the official Claude plugin marketplace only through an authorized owner channel and after the upstream PR lands. Keep the pre-release caveat.
-- [ ] **Pre-release artifact** — if built and checksummed, publish a fork pre-release clearly labelled `aegis-preview` with source, binaries for Windows and SHA256SUMS. If not built, say "build from source" rather than implying a release exists.
+- [x] **Pre-release artifact** — published `v2.5.1-aegis-preview.1` on the fork with the Windows zip, `qat.exe`, `qat-probe.exe`, `qat-oracle.exe` and `SHA256SUMS.txt`; clearly labelled pre-release, not production.
 
 ## 3. Launch sequence (14 days)
 
