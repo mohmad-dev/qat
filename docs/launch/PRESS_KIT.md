@@ -41,7 +41,7 @@ Yousof works across low-level systems, Rust/C++/Python, deterministic policy, ev
 | Aegis test suite: **46 passed** on Windows (21 unit + 14 integration + 11 composition) | `cargo test -p qat-aegis --locked`; evidence bundle receipt |
 | Browser Lens: **40 checks pass** (28 Node/WASM/Rust-differential + 12 headless Chromium) | `tests/aegis_browser.mjs`; run log |
 | Live Proof Theatre: sample loads; Sijill WASM verifies; **15 independent checks pass**; forgeries rejected | <https://gptdiamondsridge-gif.github.io/qat/aegis.html>; screenshot |
-| Oracle: **47 checks**; Probe: **35 tests**; evidence engine: **56 tests**; CLI lib: **128 tests**; proxy-http: **5 end-to-end tests** | repo commands; reports |
+| Oracle: **47 checks**; Probe: **36 tests**; evidence engine: **56 tests**; CLI lib: **137 tests**; proxy-http: **5 end-to-end tests** | repo commands; reports |
 | Signed preview evidence bundle: **5/5 checks, 4/4 claims, gate PASS**, clean source tree | `docs/release-evidence/aegis-preview/`; `docs/RELEASE_EVIDENCE.md` |
 | Four critical Windows red-team findings fixed; original exploits rerun and blocked | `research/08-aegis-redteam.md`; `research/08-aegis-redteam-remediation.md` |
 | Preview Windows binaries published on the fork with SHA-256 checksums; zip checksum verified after download | fork pre-release page |

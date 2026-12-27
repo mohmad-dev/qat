@@ -11,7 +11,7 @@
 | **Tagline** | **Intent is a claim. Effect is evidence.** |
 | **Ten-second pitch** | Gateways decide before an action; logs describe it afterwards. Neither proves what changed. QAT runs the action in a confined trial, observes the real effects, rules on them, commits or rolls back, and gives you a proof a stranger can recompute. |
 | **Proof in one command** | `qat aegis demo` → two signed bundles + browser Lens. |
-| **What we can prove today** | 35 Aegis tests on Windows; 40 Lens checks including headless Chromium and Rust/JS differential; 47 Oracle checks; 35 Probe tests; 56 evidence tests; 5 proxy-http end-to-end tests; signed proof-carrying changelog bundle. |
+| **What we can prove today** | 46 Aegis tests on Windows; 40 Lens checks including headless Chromium and Rust/JS differential; 47 Oracle checks; 36 Probe tests; 56 evidence tests; 5 proxy-http end-to-end tests; signed proof-carrying changelog bundle. |
 | **What we found and fixed** | Four critical Windows issues in the first build: commit ancestor swap, hidden NTFS alternate streams, over-broad program-directory ACL, `--home` inside the workspace. The original exploit scripts now fail. Residual limits are published. |
 | **The bigger thesis** | Agent actions need proof of effect. AI safety disputes need proof of claims. QAT is building the evidence layer for both. |
 | **What we do not claim** | Audited, production-ready, IETF standard, CVE/CNA authority, zero-knowledge, hardware-attested, insured, revenue, lab/BT6/Pliny endorsement. |

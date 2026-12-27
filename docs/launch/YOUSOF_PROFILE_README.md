@@ -29,7 +29,7 @@ The Rust workspace already contains a signed Agent Flight Recorder, default-deny
 - **Oracle** — `human.escalate_signed` over MCP: a named operator’s Ed25519 decision bound to one exact action, risk tier and expiry.
 - **Lens** — the browser Proof Theatre that replays the evidence and invites you to forge it.
 
-**Start here:** `qat aegis demo` · [White paper](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/whitepaper.html) · [Overview](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis-overview.html) · [Architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md) · [Claim ledger](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_CLAIMS.md) · [Browser Lens](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html) · [Install](https://github.com/Yousofalali/qat/blob/main/docs/INSTALL.md)
+**Start here:** `qat aegis demo` · [White paper](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/whitepaper.html) · [Overview](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis-overview.html) · [Attack range + split-screen video](https://gptdiamondsridge-gif.github.io/qat/aegis-attack-range.html) · [Aegis HUD](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_HUD.md) · [AEGIS-Bench v0](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/bench/aegis-bench-v0/README.md) · [Integrations](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/INTEGRATIONS.md) · [Architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md) · [Claim ledger](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_CLAIMS.md) · [Browser Lens](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/aegis.html) · [Install](https://github.com/Yousofalali/qat/blob/main/docs/INSTALL.md)
 
 **Review the preview:** [QAT PR #83 — Aegis proof-of-effect, Lens, Probe, Oracle and evidence engine](https://github.com/Yousofalali/qat/pull/83).
 
@@ -55,7 +55,7 @@ An experimental Windows terminal in Rust that journals sessions, observes child 
 
 ## The idea behind the work
 
-The agent economy has gateways that decide **before** an action and logs that describe it **afterwards**. Neither proves what changed. The missing object is the **effect transaction**: a portable, offline-verifiable record that binds authority, isolation, observed effects, a policy verdict, settlement and a named human decision where one is needed.
+The agent economy has gateways that decide **before** an action and logs that describe it **afterwards**. Neither proves what changed. A gateway plus an identity passport gives you call-time permission — half a system. The missing half is the **effect transaction**: a portable, offline-verifiable record that binds authority, isolation, observed effects, a policy verdict, settlement and a named human decision where one is needed. A short-lived token expires; the receipt remains verifiable.
 
 That is what QAT Aegis is for. The long version is in [the architecture](https://github.com/gptdiamondsridge-gif/qat/blob/feat/aegis-omega/docs/AEGIS_ARCHITECTURE.md).
 

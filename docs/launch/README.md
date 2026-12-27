@@ -20,11 +20,18 @@ submission, partner or lab contact).
 | [PRESS_KIT.md](PRESS_KIT.md) | Boilerplate, founder bio, verified facts, visual assets, story angles and do-not-print list |
 | [STEADYWORK.md](STEADYWORK.md) | STEADYWORK narrative, website copy, principles, engagement models and Aqaba positioning |
 | [RELEASE_NOTES_AEGIS_PREVIEW.md](RELEASE_NOTES_AEGIS_PREVIEW.md) | Preview release notes used for the fork pre-release |
+| [LAUNCH_MECHANICS.md](LAUNCH_MECHANICS.md) | Six-layer launch plan, honest scorecard, preflight gate, T-7→T+7 runbook, metrics, incidents and sources |
+| [SHOW_HN.md](SHOW_HN.md) | Show HN titles, first comment, objection replies and rules |
+| [X_THREAD.md](X_THREAD.md) | X thread, reply threads, Article alternative and alt text |
+| [ENTERPRISE_WEDGE.md](ENTERPRISE_WEDGE.md) | Evidence-room pilot tiers, pricing hypotheses, procurement checklist, ICPs and outreach sequences |
+| [INTEGRATION_PRS.md](INTEGRATION_PRS.md) | Framework integration candidates, readiness assessment, PR templates and anti-spam rules |
+| [WAG_PASSPORT_CHALLENGE.md](WAG_PASSPORT_CHALLENGE.md) | "WAG + Passport = Half a System" open challenge and scoring criteria |
 
 **Related:** [proof-of-effect architecture](../AEGIS_ARCHITECTURE.md) ·
 [Aegis overview](../aegis-overview.html) · [claim ledger](../AEGIS_CLAIMS.md) ·
 [why QAT matters](../WHY_QAT.md) · [command reconciliation](../COMMAND_RECONCILIATION.md) ·
 [composition](../COMPOSITION.md) ·
+[ecosystem](../ECOSYSTEM.md) · [frontier stack](../FRONTIER_STACK.md) · [battlefield triage](../BATTLEFIELD.md) ·
 [AI red-team evidence brief](../AI_REDTEAM_EVIDENCE.md) ·
 [repo hunt and competitive teardown](../../research/10-repo-hunt.md) ·
 [Pliny the Liberator / Fable 5 research](../../research/11-pliny-liberation.md) ·

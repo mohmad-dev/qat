@@ -90,7 +90,7 @@ status labels, not claimed coverage.
   `research/08-aegis-redteam.md` and `research/08-aegis-redteam-remediation.md`.
 - The open draft specification and conformance sample are in the repository.
 - Companion crates in tree: `qat-oracle` (signed human escalation, 47 checks),
-  `qat-probe` (deterministic MCP proof-of-finding, 35 tests), and the
+  `qat-probe` (deterministic MCP proof-of-finding, 36 tests), and the
   proof-carrying evidence/changelog engine (56 tests).
 
 These are internal, single-maintainer results. No external audit, independent
