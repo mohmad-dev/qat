@@ -44,7 +44,7 @@ Yousof works across low-level systems, Rust/C++/Python, deterministic policy, ev
 | Live Proof Theatre: sample loads; Sijill WASM verifies; **15 independent checks pass**; forgeries rejected | <https://yousofalali.github.io/qat/aegis.html>; screenshot |
 | Canonical Pages live: Lens, `verify-receipt`, whitepaper and attack range return 200; `verify-receipt` is hosted there (`verify.steadywrk.app` still does not resolve) | <https://yousofalali.github.io/qat/>; verified 2026-12-27 |
 | Oracle: **47 checks**; Probe: **36 tests**; evidence engine: **56 tests**; CLI lib: **137 tests**; proxy-http: **5 end-to-end tests** | repo commands; reports |
-| Signed preview evidence bundle (rebuilt at `6d08704`, 48 Aegis tests): **6/6 checks, 5/5 claims, gate PASS** at that commit, including strict authorization-binding verification; manifest SHA-256 `9a2922f19ffa…`; ephemeral demo key, self-consistent | `docs/release-evidence/aegis-preview/`; `docs/RELEASE_EVIDENCE.md` |
+| Signed preview evidence bundle (rebuilt at `18a1faa`, 48 Aegis tests): **6/6 checks, 5/5 claims, gate PASS** at that commit, including strict authorization-binding verification; manifest SHA-256 `19ccf94a5d92…`; ephemeral demo key, self-consistent | `docs/release-evidence/aegis-preview/`; `docs/RELEASE_EVIDENCE.md` |
 | Four critical Windows red-team findings fixed; original exploits rerun and blocked | `research/08-aegis-redteam.md`; `research/08-aegis-redteam-remediation.md` |
 | Preview Windows binaries published on the fork with SHA-256 checksums; zip checksum verified after download | fork pre-release page |
 | Research includes primary-source-graded Pliny/BT6/Fable 5 analysis | `research/11-pliny-liberation.md` |
