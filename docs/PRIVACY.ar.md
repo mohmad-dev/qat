@@ -59,6 +59,45 @@ qat proof verify-redacted <OUT.redacted.json>
 | مؤشر JSON وفق RFC 6901 | `/snapshot/records/0/node/label` | تلك القيمة بالضبط (استخدمه للمفاتيح التي تحتوي `.`). |
 | مسار منقّط | `snapshot.records.0.node.label` | القيمة نفسها؛ `.` تفصل مفاتيح الكائنات وفهارس المصفوفات. |
 | اسم مفتاح كائن مجرد | `label`، `command` | **كل** عضو كائن بهذا المفتاح على أي عمق؛ تُسلَّم القيمة المطابقة كاملة في الالتزام. |
+
+ما الذي يُنقّح:
+
+* تُستبدل القيم المختارة في شجرة `projection` بـ
+  `{"$qat_redacted": "<commitment>"}`.
+* الحاوية المختارة (مثل `snapshot.records.0.node.attributes`) تُسلَّم كقيمة
+  **واحدة**؛ بنيتها الداخلية لا تُسلَّم منفصلة.
+* **النسخ المرآوية تُنقّح معًا.** يكرر Sijill حمولة كل عقدة/حافة في
+  `snapshot.records[*].node|edge` وفي `snapshot.nodes|edges[id]`. اختيار أي
+  نسخة يضيف المسار المكافئ في الأخرى (يظهر كلاهما في البيان). اختيار
+  `snapshot.records` أو `snapshot.nodes`/`snapshot.edges` كاملة يعكس الجانب
+  الآخر المقابل أيضًا.
+* **دون `--fields`**، تُنقّح كل قيمة ورقية في الإثبات (الافتراضي الأقصى
+  للخصوصية). تبقى مفاتيح الكائنات وأطوال المصفوفات ظاهرة.
+* يقبل `--reveal` صيغ المحددات نفسها:
+  * لقيمة منقّحة، يضيف مدخلًا في `openings`
+    (`path`، `salt`، `value` الأصلية) ويعلّم `revealed: true` في البيان؛
+  * لحاوية محيطة، تبقى شجرتها الفرعية كاملة **مكشوفة** (تُزال من مجموعة
+    التنقيح) — ولا يُصدَر لها فتح؛
+  * كشف مسار يقع **داخل** حاوية منقّحة خطأ. نقّح الحقول الأدق بدل حاويتها.
+
+تُحسم `--fields` و`--reveal` مقابل الإثبات الأصلي؛ محدد لا يطابق شيئًا خطأ.
+لا توجد محددات wildcard ولا regex.
+
+---
+
+## 3. دقة صيغة المستند
+
+يحمل كل مستند `notice` الثابت و`recipe` الثابتة (يتحقق منها المدقق) ومخطط
+الالتزام الثابت هذا:
+
+```text
+salt        = 32 random bytes from the OS RNG (OsRng), lowercase hex (64 chars)
+descriptor  = canonical_json({"path": <JSON Pointer>, "value": <original JSON value>})
+commitment  = hex( BLAKE3( "qat.redacted-proof/v1/field" || 0x00 || salt[32]
+                           || 0x00 || descriptor_utf8 ) )
+```
+
+`canonical_json` هي JSON مضغوطة بترميز UTF-8 مع مفاتيح كائنات مرتبة حسب نقطة
 الرمز (code point) وأرقام يعرضها `serde_json` — الصيغة القياسية نفسها التي
 يستخدمها `qat-ledger`. يربط الواصف (descriptor) الالتزام بـ**المسار** وبقيمة
 JSON (بما فيها نوعها)، فلا يمكن نقل التزام إلى مسار آخر أو إعادة تفسيره كنوع
@@ -159,41 +198,106 @@ JSON (بما فيها نوعها)، فلا يمكن نقل التزام إلى �
   مشفر. الـ salts والالتزامات علنية في المستند. **القيم المخفية منخفضة
   الإنتروبيا (القيم المنطقية، والـ enums، والأرقام الصغيرة، والسلاسل
   القصيرة) يمكن تخمينها بتجزئة القيم المرشحة مع الـ salt المنشور.** تمنع
-ما الذي يُنقّح:
+  الـ salts جداول قوس قزح عبر المستندات والمطابقة المحسوبة مسبقًا؛ ولا تخفي
+  البيانات القابلة للتخمين. هذا ليس إثبات معرفة صفرية ولا يثبت معرفة القيمة
+  المخفية.
+* **التنقيح مكتمل بقدر محدداتك فقط.** لا يُنقّح: مفاتيح الكائنات وأطوال
+  المصفوفات؛ الترتيب؛ عدد السجلات؛ الطوابع الزمنية؛ الأرقام التسلسلية؛
+  معرّفات العقد/الحواف؛ قيم `blake3` و`sha256` و`signature` و`public_key`
+  و`prev_hash`؛ `value_type`؛ و**أي نسخة أخرى من السر نفسه خارج المسارات
+  المختارة والمرايا المعروفة**. محددات الاسم المجرد تغطي كل نسخ ذلك المفتاح؛
+  المؤشرات الصريحة لا تفعل. راجع المخرجات وبيان `redactions` قبل المشاركة.
+  تجزئات/توقيعات محتوى سجلات ما زالت تحتوي قيمة مخفية جزئيًا قد تتيح التأكيد
+  إن كان لدى مهاجم سجلات كاملة مرشحة أصلًا.
+* **لا تنقيح دلالي.** لا يكتشف QAT الأسرار، ولا يستنتج أن حقلًا آخر يكشف
+  الحقيقة نفسها، ولا ينظّف النص الحر من المعلومات الشخصية (PII). وسم مثل
+  `"token=<redacted>"` يبقى ظاهرًا ما لم تختره.
+* **الأصلي لا يُمس.** التنقيح لا يحذف الإثبات الأصلي ولا يشفره ولا يلغيه. من
+  لديه الأصلي ما زال يرى كل شيء؛ امحه أو احمه منفصلًا. يربط `proof_sha256`
+  بايتات الأصلي بالضبط، فالأصلي المعاد تنسيقه أو حفظه يفشل في فحص SHA-256
+  (إغلاق آمن، fail closed).
+* **لا إعادة توقيع ولا تصديق مُصدِر للإسقاط.** قد يوقّع مالك الإسقاط منفصلًا
+  بمفتاحه، لكن QAT v2.2.0 لا يفعل ذلك، وذلك التوقيع سيصدّق الإسقاط، لا دليل
+  الدفتر الأصلي. `qat-zk` أداة منفصلة لإيصالات امتثال على مستوى السجل؛ وهي
+  أيضًا قائمة على الالتزامات، لا معرفة صفرية.
+* **لا ضمان DLP أو احتفاظ أو حذف آمن أو تحكم بالوصول.** هذا مولّد قطع
+  إفصاح انتقائي، لا حزمة منع فقدان بيانات.
+* **لا ضمان بشأن ما يمكن للآخرين استنتاجه** من البيانات الوصفية والارتباطات
+  (الطوابع الزمنية، شكل الرسم، عدد السجلات، حقيقة وجود حقل).
 
-* تُستبدل القيم المختارة في شجرة `projection` بـ
-  `{"$qat_redacted": "<commitment>"}`.
-* الحاوية المختارة (مثل `snapshot.records.0.node.attributes`) تُسلَّم كقيمة
-  **واحدة**؛ بنيتها الداخلية لا تُسلَّم منفصلة.
-* **النسخ المرآوية تُنقّح معًا.** يكرر Sijill حمولة كل عقدة/حافة في
-  `snapshot.records[*].node|edge` وفي `snapshot.nodes|edges[id]`. اختيار أي
-  نسخة يضيف المسار المكافئ في الأخرى (يظهر كلاهما في البيان). اختيار
-  `snapshot.records` أو `snapshot.nodes`/`snapshot.edges` كاملة يعكس الجانب
-  الآخر المقابل أيضًا.
-* **دون `--fields`**، تُنقّح كل قيمة ورقية في الإثبات (الافتراضي الأقصى
-  للخصوصية). تبقى مفاتيح الكائنات وأطوال المصفوفات ظاهرة.
-* يقبل `--reveal` صيغ المحددات نفسها:
-  * لقيمة منقّحة، يضيف مدخلًا في `openings`
-    (`path`، `salt`، `value` الأصلية) ويعلّم `revealed: true` في البيان؛
-  * لحاوية محيطة، تبقى شجرتها الفرعية كاملة **مكشوفة** (تُزال من مجموعة
-    التنقيح) — ولا يُصدَر لها فتح؛
-  * كشف مسار يقع **داخل** حاوية منقّحة خطأ. نقّح الحقول الأدق بدل حاويتها.
-
-تُحسم `--fields` و`--reveal` مقابل الإثبات الأصلي؛ محدد لا يطابق شيئًا خطأ.
-لا توجد محددات wildcard ولا regex.
+إن كان فضاء قيم حقل صغيرًا، لا تعتمد على التزامه للسرية.
 
 ---
 
-## 3. دقة صيغة المستند
+## 6. `qat doctor`: حضور TPM وصدق التصديق العتادي
 
-يحمل كل مستند `notice` الثابت و`recipe` الثابتة (يتحقق منها المدقق) ومخطط
-الالتزام الثابت هذا:
+يُبلغ `qat doctor` عما لاحظه، لا أكثر:
+
+* `tpm`: `ready | present | absent | unknown`.
+  * على Windows يشغّل `tpmtool getdeviceinformation` (بمهلة 4 ثوانٍ) ويحلّل
+    `TPM Present` و`TPM Ready` و`Is Initialized` و`Ready For Storage`
+    و`Ready For Attestation` و`TpmEnabled`/`TpmActivated` وحقولًا ذات صلة.
+    إن كان ذلك غير حاسم أو أبلغ `present` دون إشارة جاهزية، يجرّب أيضًا
+    PowerShell `Get-Tpm` (مهلة 4 ثوانٍ؛ يتطلب عادة صدفة مرتفعة الصلاحية).
+  * `ready` تتطلب إشارة جاهزية صريحة (مثل `TPM Present: True` مع
+    `Ready For Attestation: True` / `Is Initialized: True` / `TpmReady:
+    True`)؛ `present` تعني حاضرًا لكن جاهزيته غير مؤكدة؛ `absent` تعني أن
+    المجس أبلغ صراحةً بعدم وجود TPM؛ وكل ما عدا ذلك (أداة مفقودة، مهلة، رفض
+    وصول، مخرجات غير قابلة للتحليل، غير Windows) هو `unknown`.
+  * يطبع `attestation.tpm.raw_presence` أسطر الحضور/الجاهزية الخام من المجس
+    الفائز (لا إعادة صياغة)، وتسجل `sources` أداة كل مجس ورمز خروجه ومهلته
+    وعدد حقوله المحللة.
+* `signing_key`: **`software-ed25519 (not hardware-bound)`**. يحمّل
+  `qat-ledger` بذرة Ed25519 من ملف مفتاح JSON عادي تحت منزل QAT
+  (`keys/ledger.ed25519`، أو مسار التوافق الشقيق الموثق) أو يستخدم مفتاحًا
+  مؤقتًا في الذاكرة. على Unix يُنشأ الملف `0600` ويُرفض عند التحميل مفتاح
+  متاح للمجموعة أو للآخرين. إنه **ليس** منشأً في TPM أو مقبض مفتاح CNG أو
+  كتلة DPAPI، ولا ملفوفًا بها ولا مرتبطًا بها. يتضمن التقرير
+  `hardware_bound: false` ومسار المفتاح المحسوم.
+* `hardware_attestation`: `{"performed": false, "status": "not_performed"}`.
+  لا يُطلب اقتباس TPM (quote)، ولا يُتحقق من بيان تصديق عن بُعد، ولا يُصدَّق
+  أي مفتاح كمربوط عتاديًا. يُبلغ Doctor بذلك صراحةً في كل تشغيل.
+* `windows_key_store` (Windows فقط): ما إذا كان موفر تخزين مفاتيح منصة CNG
+  (`Microsoft Platform Crypto Provider`) والموفر البرمجي مسجلين (من قائمة
+  موفري السجل)، وما إذا كان DPAPI بنطاق المستخدم يكمل رحلة حماية/فك حماية
+  تجريبية. هذه **قدرات جهاز، لا تصديق**، ومفتاح التوقيع لا يستخدمها.
+
+مفاتيح JSON (`qat doctor --json`): `tpm` في الأعلى (سلسلة حالة) و
+`signing_key` (سلسلة وسم)، إضافة إلى كائن `attestation` المفصّل
+(`attestation.tpm.{state,present,ready,detector,detail,raw_presence,sources}`،
+`attestation.signing_key`، `attestation.hardware_attestation`،
+`attestation.windows_key_store`). تظهر المخرجات النصية الحقائق نفسها تحت
+`HARDWARE`. TPM غير الجاهز فحص `WARN` اختياري ولا يغيّر حالة خروج doctor.
+
+**حدود هذا الإبلاغ.** حضور/جاهزية TPM هو ما تقوله أدوات Windows؛ ليس تصديقًا
+أن TPM أصيل أو سليم أو مستخدم من QAT. موفر منصة تشفير مسجل لا يعني وجود مفتاح
+قابل للاستخدام مدعوم بـ TPM. مخرجات `Get-Tpm` تتطلب غالبًا حقوق مسؤول. على
+المنصات غير Windows لا يُشغَّل أي مجس TPM والحالة `unknown`.
+
+---
+
+## 7. مرجع سريع
 
 ```text
-salt        = 32 random bytes from the OS RNG (OsRng), lowercase hex (64 chars)
-descriptor  = canonical_json({"path": <JSON Pointer>, "value": <original JSON value>})
-commitment  = hex( BLAKE3( "qat.redacted-proof/v1/field" || 0x00 || salt[32]
-                           || 0x00 || descriptor_utf8 ) )
+# Redact one field and its node-index mirror; reveal nothing.
+qat proof redact --proof session.qat-proof --out session.redacted.json \
+  --fields snapshot.records.0.node.attributes.note
+
+# Commit every leaf, but open the record label for disclosure.
+qat proof redact --proof session.qat-proof --out session.open.json \
+  --reveal snapshot.records.0.node.label
+
+# Verify against the signed original (recommended; pin the key for identity).
+qat proof verify-redacted session.open.json --original session.qat-proof \
+  --public-key <64-hex-ledger-key>
+
+# Without the original or the pinned key: rejected, exit 1.
+qat proof verify-redacted session.open.json
 ```
 
-`canonical_json` هي JSON مضغوطة بترميز UTF-8 مع مفاتيح كائنات مرتبة حسب نقطة
+انظر أيضًا: [QAT_PROOF_SPEC.md](QAT_PROOF_SPEC.md) لصيغة Sijill،
+و[ZK_STATUS.md](ZK_STATUS.md) لإيصالات الامتثال المنفصلة القائمة على
+الالتزامات ولماذا لا يسميها QAT معرفة صفرية،
+و[THREAT_MODEL.md](THREAT_MODEL.md)، و[FAQ.md](FAQ.md).
+
+</div>
