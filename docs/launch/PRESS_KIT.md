@@ -55,7 +55,7 @@ Yousof works across low-level systems, Rust/C++/Python, deterministic policy, ev
 - **White paper:** `docs/whitepaper.html` · <https://yousofalali.github.io/qat/whitepaper.html> (the hundredfold thesis, architecture, security review, falsifiers and roadmap)
 - **Hero / stage / tampered / forgery-lab / mobile screenshots:** `docs/assets/aegis/proof-theatre-*.png`
 - **Animated tour (real screenshots):** `docs/assets/aegis/aegis-tour.gif`
-- **GitHub/social preview 1280×640:** `docs/assets/aegis/social-preview-1280x640.png` (upload via repo Settings → Social preview; GitHub has no REST endpoint for it; **not uploaded yet**)
+- **GitHub/social preview 1280×640:** `docs/assets/aegis/social-preview-omega-1280x640.png` (upload via repo Settings → Social preview; GitHub has no REST endpoint for it; **not uploaded yet**)
 - **Brand mark / banner / favicon:** `assets/brand/`, `docs/logo.svg`, `docs/banner.png`, `docs/assets/brand/`
 - **Architecture:** `docs/AEGIS_ARCHITECTURE.md`; **draft spec:** `docs/specs/draft-almalkawi-qat-aegis-effect-receipts-00.md` (personal draft, not IETF)
 - **Security report + remediation:** `research/08-aegis-redteam.md`, `research/08-aegis-redteam-remediation.md`

@@ -65,13 +65,13 @@ TEMPLATE = """<!doctype html>
 <meta property="og:title" content="@@TITLE@@" />
 <meta property="og:description" content="@@OG_DESCRIPTION@@" />
 <meta property="og:url" content="@@CANONICAL@@" />
-<meta property="og:image" content="https://yousofalali.github.io/qat/assets/aegis/social-preview-1280x640.png" />
+        <meta property="og:image" content="https://yousofalali.github.io/qat/assets/aegis/social-preview-omega-1280x640.png" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="640" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="@@TITLE@@" />
 <meta name="twitter:description" content="@@OG_DESCRIPTION@@" />
-<meta name="twitter:image" content="https://yousofalali.github.io/qat/assets/aegis/social-preview-1280x640.png" />
+        <meta name="twitter:image" content="https://yousofalali.github.io/qat/assets/aegis/social-preview-omega-1280x640.png" />
 <link rel="alternate" type="application/atom+xml" title="QAT updates" href="https://yousofalali.github.io/qat/feed.xml" />
 <link rel="sitemap" type="application/xml" href="https://yousofalali.github.io/qat/sitemap.xml" />
 <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" />
@@ -83,7 +83,7 @@ TEMPLATE = """<!doctype html>
   "datePublished": "2026-12-27",
   "author": { "@type": "Person", "name": "Yousof Almalkawi", "affiliation": { "@type": "Organization", "name": "STEADYWORK" } },
   "publisher": { "@type": "Organization", "name": "STEADYWORK", "url": "https://steadywrk.app/" },
-  "image": "https://yousofalali.github.io/qat/assets/aegis/social-preview-1280x640.png",
+  "image": "https://yousofalali.github.io/qat/assets/aegis/social-preview-omega-1280x640.png",
   "mainEntityOfPage": "@@CANONICAL@@"
 }
 </script>

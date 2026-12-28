@@ -8,7 +8,7 @@
 
 ## Short post (280 chars)
 
-QAT v3.0.0 is live: signed kernel-confinement evidence, real Linux Landlock+seccomp+BPF-LSM runs, pinned-key EAT/CWT appraisals bound to execution, real Bulletproofs ZK passport predicates, a QEMU guest/netns proof layer, and an independent Python repro kit. Research preview; evidence + limits in repo.
+QAT v3.0.0 is live: signed kernel-confinement evidence, real Linux Landlock+seccomp+BPF-LSM runs, pinned-key EAT/CWT appraisals bound to execution, real Bulletproofs ZK passport predicates, a QEMU guest/netns proof layer, and a project-run cross-language Python repro kit. Research preview; evidence + limits in repo.
 
 ## X / Twitter thread
 
@@ -26,7 +26,7 @@ QAT v3.0.0 is live: signed kernel-confinement evidence, real Linux Landlock+secc
 
 7/ VM/netns layer: `tools/qat-vm` boots pinned Alpine 3.20.9 under QEMU 11.2 (WHPX and TCG), proves guest `unshare -n` isolation (loopback works; external TCP/DNS fails), proves qcow2 overlay rollback, and signs a `qat-vm.receipt/1`. 25/25 self-test + 43 tests. Guest-side isolation; not a hostile-guest hardened VMM.
 
-8/ Independent reproduction: `repro/` re-implements Aegis/Sijill receipt checks, COSE_Sign1/EAT appraisal, passport Merkle/Ed25519 and VM receipt checks in Python. 170 checks: 166 passed, 0 failed, 4 Bulletproof-only checks intentionally delegated to browser/WASM, 17/17 tamper rejections, 30 verifier self-tests. https://github.com/Yousofalali/qat/blob/main/repro/README.md
+8/ Project-run cross-language reproduction: `repro/` re-implements Aegis/Sijill receipt checks, COSE_Sign1/EAT appraisal, passport Merkle/Ed25519 and VM receipt checks in Python (same project, not third-party validation). 170 checks: 166 passed, 0 failed, 4 Bulletproof-only checks intentionally delegated to browser/WASM, 17/17 tamper rejections, 30 verifier self-tests. https://github.com/Yousofalali/qat/blob/main/repro/README.md
 
 9/ Also: 14 ATI suites, 392 assertions, 192 adversarial attacks, 0 failures. Supply chain: the curve25519 AVX-512 advisory path is disabled via the serial backend override + narrow audit exception. Supply chain, diff and limits: https://github.com/Yousofalali/qat/pull/103
 
@@ -45,7 +45,7 @@ v3.0.0 adds:
 • **Pinned-key EAT/CWT attestation binding** — COSE_Sign1 appraisal (ES256/EdDSA), RFC 9711 claims, a 32-byte challenge bound to the pre-execution workspace/policy/command, and offline re-appraisal on verify. Claim appraisal only — no hardware TEE endorsement claim.
 • **Real Bulletproofs zero-knowledge passport predicates** — two-sided range proofs over Ristretto commitments, fixed Merkle sibling disclosure verification, and a 379 KB offline WASM browser verifier.
 • **A QEMU guest / network-namespace / overlay proof layer** — WHPX and TCG runs, real `unshare -n` probe, signed VM receipt.
-• **An independent cross-language reproduction kit** — 170 checks, 0 failures, 17/17 tamper controls rejected, 30 verifier self-tests. Four Bulletproof checks remain browser/WASM-only and are reported as skipped, not passed.
+• **A cross-language reproduction kit (project-run)** — 170 checks, 0 failures, 17/17 tamper controls rejected, 30 verifier self-tests. Four Bulletproof checks remain browser/WASM-only and are reported as skipped, not passed. Same-project implementation, not third-party validation.
 
 It is a research preview, not an audit. The technical report, raw evidence, negative controls and limitations are public: https://yousofalali.github.io/qat/papers/qat-ati-2027.html
 
@@ -55,17 +55,17 @@ If you work on agent security, payment disputes, confidential computing, or veri
 
 **Title:** Show HN: QAT v3.0 – recomputable effect receipts with signed kernel evidence, EAT/CWT and real ZK
 
-**Body:** QAT is an open local-first Agent Flight Recorder. Aegis runs a bounded command in a confined trial copy, diffs real file effects, applies a policy, and seals a signed receipt you can verify offline. v3.0 adds measured kernel evidence inside the receipt, Linux Landlock/seccomp/BPF-LSM runtime proof, pinned-key EAT/CWT attestation bound to a pre-execution challenge, real Bulletproofs ZK numeric-range predicates for a signed passport, a QEMU guest/netns/overlay proof layer, and an independent Python verification kit. Research preview — not audited, no hardware TEE chain, no arbitrary-policy ZK circuit. Report and raw evidence: https://yousofalali.github.io/qat/papers/qat-ati-2027.html — feedback and falsifiers welcome.
+**Body:** QAT is an open local-first Agent Flight Recorder. Aegis runs a bounded command in a confined trial copy, diffs real file effects, applies a policy, and seals a signed receipt you can verify offline. v3.0 adds measured kernel evidence inside the receipt, Linux Landlock/seccomp/BPF-LSM runtime proof, pinned-key EAT/CWT attestation bound to a pre-execution challenge, real Bulletproofs ZK numeric-range predicates for a signed passport, a QEMU guest/netns/overlay proof layer, and a project-run Python cross-language verification kit. Research preview — not audited, no hardware TEE chain, no arbitrary-policy ZK circuit. Report and raw evidence: https://yousofalali.github.io/qat/papers/qat-ati-2027.html — feedback and falsifiers welcome.
 
 ## Reddit r/netsec / r/rust / r/privacy
 
-**Title:** QAT v3.0: signed kernel evidence, pinned-key EAT/CWT appraisal, real Bulletproofs ZK passport predicates, and an independent repro kit
+**Title:** QAT v3.0: signed kernel evidence, pinned-key EAT/CWT appraisal, real Bulletproofs ZK passport predicates, and a project-run cross-language repro kit
 
-I maintain QAT, a local-first Agent Flight Recorder. This release closes four gaps from our own gap register: (1) sandbox ABI/SID/seccomp/cgroup evidence is now signed into receipts; (2) Linux Landlock+seccomp and privileged BPF-LSM were exercised on a real kernel; (3) COSE_Sign1 EAT/CWT appraisals can bind to an Aegis execution via a workspace/policy/command challenge; (4) a new passport crate uses real Bulletproofs range proofs and a verifier-only WASM page instead of calling Merkle sibling disclosure “ZK”. There is also a QEMU guest/netns/overlay proof layer and an independent Python verifier (170 checks, 17/17 tamper controls). Limits are in the report: no hardware quote/endorsement chain, no external audit, guest-side netns only, and ZK is numeric-range-only. Technical report: https://yousofalali.github.io/qat/papers/qat-ati-2027.html — repo: https://github.com/Yousofalali/qat
+I maintain QAT, a local-first Agent Flight Recorder. This release closes four gaps from our own gap register: (1) sandbox ABI/SID/seccomp/cgroup evidence is now signed into receipts; (2) Linux Landlock+seccomp and privileged BPF-LSM were exercised on a real kernel; (3) COSE_Sign1 EAT/CWT appraisals can bind to an Aegis execution via a workspace/policy/command challenge; (4) a new passport crate uses real Bulletproofs range proofs and a verifier-only WASM page instead of calling Merkle sibling disclosure “ZK”. There is also a QEMU guest/netns/overlay proof layer and a project-run Python cross-language verifier (170 checks, 17/17 tamper controls; same project, not third-party validation). Limits are in the report: no hardware quote/endorsement chain, no external audit, guest-side netns only, and ZK is numeric-range-only. Technical report: https://yousofalali.github.io/qat/papers/qat-ati-2027.html — repo: https://github.com/Yousofalali/qat
 
 ## Discord / Slack / community blurb
 
-**QAT v3.0.0 — ATI evidence upgrade** · signed kernel-confinement evidence · real Linux Landlock ABI 8 + seccomp + BPF-LSM runs · pinned-key EAT/CWT binding to Aegis receipts · real Bulletproofs ZK passport predicates + offline WASM verifier · QEMU guest/netns/overlay proof layer · independent Python repro (170 checks, 17/17 tamper rejections). Research preview, evidence and limits public: https://yousofalali.github.io/qat/papers/qat-ati-2027.html
+**QAT v3.0.0 — ATI evidence upgrade** · signed kernel-confinement evidence · real Linux Landlock ABI 8 + seccomp + BPF-LSM runs · pinned-key EAT/CWT binding to Aegis receipts · real Bulletproofs ZK passport predicates + offline WASM verifier · QEMU guest/netns/overlay proof layer · project-run cross-language Python repro (170 checks, 17/17 tamper rejections). Research preview, evidence and limits public: https://yousofalali.github.io/qat/papers/qat-ati-2027.html
 
 ## Dev.to / Hashnode / Medium headline ideas
 
@@ -75,7 +75,7 @@ I maintain QAT, a local-first Agent Flight Recorder. This release closes four ga
 
 ## GitHub profile / repo sidebar
 
-Pinned repo description: *QAT v3.0 — signed effect receipts with measured kernel evidence, EAT/CWT appraisal, real Bulletproofs ZK passports, QEMU isolation evidence, and independent cross-language reproduction.*
+Pinned repo description: *QAT v3.0 — signed effect receipts with measured kernel evidence, EAT/CWT appraisal, real Bulletproofs ZK passports, QEMU isolation evidence, and project-run cross-language reproduction.*
 
 Topics to add on GitHub: `agent-security`, `mcp`, `proof-of-effect`, `agent-flight-recorder`, `eat`, `cwt`, `bulletproofs`, `zero-knowledge`, `landlock`, `seccomp`, `ebpf`, `qemu`, `rust`, `receipts`.
 
@@ -91,7 +91,7 @@ Topics to add on GitHub: `agent-security`, `mcp`, `proof-of-effect`, `agent-flig
 
 Source-backed memo: [`docs/FRONTIER_SIGNALS_2027.md`](../FRONTIER_SIGNALS_2027.md). Use this framing **without @-mentions or implied endorsement**:
 
-> Frontier labs now agree: contain at the environment layer, not just the prompt. Anthropic's containment work, OpenAI's monitoring and independent-evaluation work, and NVIDIA's NOCA all point at the same missing proof: which boundary was actually active, and what effect actually happened? QAT v3.0.0 is an open research preview aimed at that gap — signed measured kernel evidence, pinned-key EAT/CWT execution binding, real Bulletproofs ZK predicates, a QEMU proof layer and an independent Python reproduction kit. Not audited; evidence and limits are public: https://yousofalali.github.io/qat/papers/qat-ati-2027.html
+> Frontier labs now agree: contain at the environment layer, not just the prompt. Anthropic's containment work, OpenAI's monitoring and independent-evaluation work, and NVIDIA's NOCA all point at the same missing proof: which boundary was actually active, and what effect actually happened? QAT v3.0.0 is an open research preview aimed at that gap — signed measured kernel evidence, pinned-key EAT/CWT execution binding, real Bulletproofs ZK predicates, a QEMU proof layer and a project-run Python cross-language reproduction kit. Not audited; evidence and limits are public: https://yousofalali.github.io/qat/papers/qat-ati-2027.html
 
 Follow-up invitation:
 
