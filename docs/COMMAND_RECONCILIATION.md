@@ -26,4 +26,3 @@ These were true at the snapshot and remain useful context:
 - [v3.0.0 release notes](releases/v3.0.0.md) and [CHANGELOG.md](../CHANGELOG.md) — what shipped.
 - [ROADMAP.md](../ROADMAP.md) — v3.1 and v4.0 priorities, including external anchoring, hardware-rooted attestation, package distribution and external review.
 - [docs/EAT_ATTESTATION.md](EAT_ATTESTATION.md) · [docs/ATTESTATION_BINDING.md](ATTESTATION_BINDING.md) · [docs/PASSPORT_ZK.md](PASSPORT_ZK.md) · [docs/LINUX_SANDBOX_EVIDENCE.md](LINUX_SANDBOX_EVIDENCE.md) — v3 evidence details and limits.
-- [docs/COMPETITIVE_LANDSCAPE.md](COMPETITIVE_LANDSCAPE.md) — source-backed comparison snapshot.
