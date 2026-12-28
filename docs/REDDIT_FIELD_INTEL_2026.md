@@ -1,6 +1,6 @@
 # Reddit field intelligence — agent security, evidence, growth and adoption signals (2026-12-28)
 
-**Method.** On 2026-12-28 we queried Reddit Answers (Reddit's AI search/answer feature) through a logged-in Opera browser session with six questions covering agent-security failure modes, evidence/receipt design, growth and sponsorship, frontier-lab attention, MCP/TEE/sandboxing claims, and unmet developer needs. Reddit Answers returns a synthesis of Reddit posts with subreddit citations. This document is a structured capture of that synthesis.
+**Method.** On 2026-12-28 we queried Reddit Answers (Reddit's AI search/answer feature) through a logged-in Opera browser session with thirteen prompts covering agent-security failure modes, evidence/receipt design, growth and sponsorship, frontier-lab attention, MCP/TEE/sandboxing claims, unmet developer needs, pricing, launch tactics and a defensive threat taxonomy. Twelve produced answers; one direct prompt asking for "attack techniques" was refused by Reddit's safety filter, and a defensive literature-review reframing returned a high-level taxonomy. Reddit Answers returns a synthesis of Reddit posts with subreddit citations. This document is a structured capture of those answers.
 
 **Important limits.** This is **qualitative community intelligence, not verified research**. Reddit Answers summarizes practitioner reports, project announcements and opinions; it does not independently validate them. Some posts are self-reported or promotional. We do not treat repetition as proof, and we do not attribute individual usernames. Where Reddit Answers itself flagged thin evidence (notably for ZK/verifiable-credential production results and for a reliable frontier-lab "get noticed" playbook), we preserve that warning. Use this as a hypothesis queue for product, evidence and distribution work — then test with real users and primary sources.
 
@@ -187,3 +187,81 @@ A sensible first milestone is **three teams willing to run QAT on a real workflo
 - [ ] v3.1: vendor-neutral OpenTelemetry GenAI span export with receipt digest correlation.
 - [ ] v3.1: per-workload coverage statement (what was observed, what channel was open, what was not mediated).
 - [ ] v3.1: run the design-partner interviews above; publish anonymized findings and fixes, not applause metrics.
+
+---
+
+## 10. Second-wave deep dive — what actually drives discovery, money and threat models
+
+### 10.1 Organic discovery: product-led search loops, not one launch trick
+
+Reddit Answers could not substantiate a complete cross-channel timing/conversion playbook for GitHub, LinkedIn, X, YouTube, newsletters, podcasts, Discord, SEO or AI search. Its strongest retrievable 2026 signals were narrower:
+
+- **A free utility can be the top of a search funnel.** One self-reported r/SideProject post described 150+ free online tools reaching **439,369 total sessions**, including **315,090 organic-search sessions** and **6,828 sessions from AI assistants**. Reported practices: no registration wall, small focused pages, fast pages, optimised images, mobile usability, technical SEO, and grouping related tools into hubs with internal links. These are one builder's self-reported numbers, not a benchmark.
+- **Name the problem and invite technical discussion.** Posts that presented a concrete workflow, measurement question or problem earned better technical discussion than generic launches. No ideal posting hour or cadence was established.
+- **Measure conversation separately from adoption.** Mentions and upvotes measure attention, not active use or retention. Ask what users actually adopted and what they replaced.
+- **For security tools, credible utility comes first.** Practitioners valued primary advisories and technical write-ups over waiting for secondary rewrites. QAT should publish primary evidence and make claims independently checkable.
+- **Use discovery as an experiment with one variable at a time.** A retrieved app-store/SEO discussion recommended a big keyword pass at launch, then small 2–3-word changes per update so effects can be measured. Adapt this to QAT's web/docs pages as a measurable test, not a slogan.
+
+### 10.2 First 100 users, first 1,000 stars and launch dead ends
+
+Reddit's clearest pattern: get a small number of specific users to try a real solution, then let their feedback shape the product. **1,000 stars is not a dependable proxy for real adoption.**
+
+- **First users come from being useful in rooms where the pain is visible.** A founder quote: no first users came from ads; they came from being "annoyingly helpful in the right rooms." Search relevant subreddits, issue threads and recommendation requests; answer with useful detail rather than dropping a link.
+- **Recruit a small set directly.** Offer to solve or inspect the problem by hand for a handful of ideal users before scaling outreach.
+- **Show proof before asking for trust.** A concrete detail of how it works beats a pitch; people believe things they can picture. Security tools must face the "engine room" questions: what happens on timeout, memory use, who can see my keys.
+- **Make the repo immediately understandable.** A launch that reached 1,000 stars in under a week credited a concise README, visuals, and a plain statement of the problem, who it is for and how to use it.
+- **Launch in matched communities.** The same founder reported Reddit worked only in one relevant niche, not in broad poorly matched communities; Hacker News responded when the post stayed factual and non-salesy.
+- **Keep visible updates.** A maintainer credited early stars and feedback to frequent releases and acting on user reports (self-reported, not a proven recipe).
+- **Skip identical promotion everywhere.** Founders cited low-intent general promo threads and copy-pasting the same pitch across channels as the biggest waste of time.
+- **Track engaged use and setup friction, not counts.** Ask where new users stopped, what they tried, what replaced, what broke.
+- **Turn users into contributors through responsive maintenance.** Clear docs, thoughtful issue handling and actionable issues invite participation; responsive maintenance is the mechanism, not asking for stars.
+- **Convert the right users, not all traffic.** Trace eventual paying customers back to source and behavior; problem-aware users spent longer on key pages such as pricing/features.
+- **Funding is a separate path.** Enterprise features, company sponsorship, grants, memberships and donations are different motions; stars do not automatically produce sponsors.
+
+No retrieved discussion established a universal conversion benchmark or proved that any single launch tactic caused the outcome. The useful QAT experiment is therefore narrow: **one concrete demo + one verifier path + direct feedback from a small number of real teams.**
+
+### 10.3 Pricing and buyer psychology — what people actually pay for
+
+The recurring sharpest point: buyers pay when a tool removes a specific blocker or workload — not because it is technically impressive.
+
+- **Convenience can beat a free stack.** A customer bought one subscription covering multiple security functions because they did not want to manage multiple tools or hire someone. The trigger was less tool sprawl and management work, not just more scanner features.
+- **Connect risk to money, markets or compliance.** Security competes with features and bugs. Sellers must speak management's language: what loss is avoided, what market is blocked, what compliance gate is opened. Do not assume urgency.
+- **Cheap trials may reduce hesitation — but the evidence is anecdotal.** One founder's initial price produced zero conversions; a commenter framed developer psychology as wanting something cheap enough to try without deliberation. The excerpt did not prove an eventual price or conversion lift.
+- **Free can be enough until a trigger arrives.** Small startups reported relying on free or bundled basics until a customer security questionnaire or data/compliance requirement forced dedicated budgets for scanners, SIEM or SOC 2/Vanta preparation.
+- **Open source is not automatically a business model.** Bring-your-own-key, community caching and open core may lower friction; the retrieved material did not establish that they reliably produce paid upgrades.
+- **Enterprise "compliance" is a series of negotiations.** An experienced commenter advised treating it as a negotiation rather than a binary checkbox. An internal champion can navigate checklists and exemptions; a real certification requirement the customer cannot wait for can lose the deal. This was anecdotal, not a guarantee.
+- **Paid pilots and design partners are unproven here.** The discussions offered little direct evidence on paid pilot contracts or conversion from pilot to enterprise subscription. Test directly.
+- **Sponsorship must sell a concrete outcome.** Event-sponsorship advice: match audience to sponsor and specify deliverables such as a challenge track, prizes, swag or workshop — with date, expected turnout, audience and 2–3 concrete things they can sponsor. For QAT the analogous outcomes are independent verification, hardware-attestation runs, external anchoring infrastructure and Arabic education — never influence over claims or benchmarks.
+- **Validate the actual buyer, trigger and blocker.** Pricing claims on Reddit are founder anecdotes or vendor-led claims, not comparable cohorts or reliable willingness-to-pay data.
+
+**QAT application:** keep the CLI/evidence formats free. If a paid layer is tested, sell **convenience and accountability** (managed team dashboard, hosted retention/anchoring convenience, support, pilot integration, independent evidence room) — never truth, audit status, rankings or roadmap control. Price discovery must come from design-partner conversations, not subreddit folklore.
+
+### 10.4 Defensive threat taxonomy — credible vs exaggerated
+
+A direct request for "attack techniques" was refused by Reddit AI's policy filter. A reframed **defensive literature-review** question returned a high-level taxonomy with explicit evidence caveats. No exploit steps or bypass playbooks were requested or returned.
+
+**Framing:** late-2026 discussions treat risk less as "the model was tricked" and more as **untrusted inputs reaching overpowered tools**. The strongest advice is to constrain actions and credentials. Claims about attack frequency, attribution or complete prevention are far less established.
+
+| Threat | What the Reddit synthesis actually supports | Defensive lesson for QAT / defenders |
+|---|---|---|
+| **Prompt injection / tool poisoning** | Retrieved webpages can steer an agent; a compromised or changed MCP tool description can influence what it calls. "A tool's name and description are literally part of the prompt the model reads." | Treat external content and tool catalogs as untrusted. Verify tool identity and changes, explicitly approve capabilities, and log retrieved sources, tool versions, arguments and outcomes. Connecting a server must never auto-grant blanket trust |
+| **MCP supply chain / persistent instruction changes** | Third-party servers and package-installed agent instructions are flagged as supply-chain risks, especially changes that survive uninstall or bypass approval. Posts do **not** establish prevalence | Inventory dependencies and instruction/config files; track provenance and integrity; review changes; verify cleanup. "Most people assume removing the package cleans up everything it touched" |
+| **Memory poisoning** | A September 2026 self-reported test found one memory server's automatic writes replaced verified facts in its tested cases. Credible project-specific finding, **not** evidence all agent memory is equally vulnerable | Separate scratch notes from trusted memory; record source and date; require authorized verification before promoting or replacing durable facts. "The direct store call needs authority, not a better truth detector" |
+| **Credential theft / exfiltration** | Recurring lesson: assume some injection attempts may succeed; prevent the model from reaching valuable secrets or sending data freely | Keep credentials out of prompts/context; scope and rotate; restrict destinations; log sources and tool calls. "Take every secret out of the model's reach" |
+| **DNS/egress exfiltration, sandbox escapes, multi-agent trust escalation** | Reddit Answers found **not enough specific evidence** to assess these as distinct demonstrated findings in the retrieved late-2026 discussions. Egress controls, isolation and explicit trust boundaries fit the broader least-privilege theme, but claims of specific escape or cross-agent escalation incidents were unsubstantiated there | Keep boundaries, but do not repeat unverified incident claims. Test concrete failure modes locally and publish evidence |
+
+**Defensive controls with stronger support:**
+
+- **Make tool calls enforceable outside the model.** Typed schemas, allowlisted destinations, read-only defaults, explicit-ID writes, independent limits on rate and spending. Require approval for consequential actions based on the **resolved target and action**, not a model-generated explanation.
+- **Fail closed for risky actions and revoke fast.** Refuse writes when checks time out; re-check session state at execution; revoke tool credentials during quarantine. One practitioner: "I'd refuse writes and let reads through with the session marked." These are recommendations, not measured comparisons.
+- **Log for investigation, not attacker attribution.** Keep enough trace to connect prompts and retrieved material to tool calls and outcomes while controlling sensitive-payload retention. Identifying an attacker is hard; stop the access path and handle exposed credentials first.
+
+**Overall:** Reddit supports a defense-in-depth taxonomy — untrusted context, mutable tools/dependencies, unverified memory, excessive authority — but **not** treating prompt filters as a complete fix, nor broad claims that every listed attack has been observed at scale.
+
+### 10.5 Reddit AI failure-mode note
+
+Reddit Answers is itself a useful demonstration of why evidence needs context:
+
+- It answered architecture, growth, evidence-design, pricing and defensive questions with subreddit citations and explicit caveats.
+- It refused a direct request for attack techniques. The defensible reframing was a **defensive literature review**, which returned a taxonomy and flagged unsubstantiated claims — not exploit instructions.
+- It repeatedly noted that its evidence is community opinion and self-report, not verified research. Treat every Reddit-derived claim as a hypothesis with provenance, not as a QAT fact.
