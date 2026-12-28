@@ -56,3 +56,4 @@ qat aegis verify .\examples\aegis-pinned\allowed.aegis.json `
 ## License
 
 Apache-2.0 with the repository's GPL-2.0-only eBPF carve-out and third-party notices; see [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## العربية- [الخصوصية](docs/PRIVACY.ar.md) — Arabic translation of docs/PRIVACY.md.
