@@ -16,7 +16,7 @@ QAT v3.0.0 is live: signed kernel-confinement evidence, real Linux Landlock+secc
 
 2/ Kernel evidence is finally signed. Fresh receipts carry the sandbox backend's live `landlock_abi`, `seccomp`, `bpf_lsm`, `cgroup` or Windows `appcontainer_sid`. Change a SID or flag and `receipt-id` + the signed transaction node break. Legacy receipts still verify unchanged.
 
-3/ It ran on a real Linux kernel, not a mock: Ubuntu 24.04 / kernel 7.0.0-1018-aws, Landlock ABI 8, seccomp, active bpf LSM, cgroup2. 5/5 unprivileged Landlock+seccomp tests and 1/1 privileged cgroup-scoped BPF-LSM test passed. Raw logs: https://github.com/Yousofalali/qat/blob/feat/ati-godlike/docs/LINUX_SANDBOX_EVIDENCE.md
+3/ It ran on a real Linux kernel, not a mock: Ubuntu 24.04 / kernel 7.0.0-1018-aws, Landlock ABI 8, seccomp, active bpf LSM, cgroup2. 5/5 unprivileged Landlock+seccomp tests and 1/1 privileged cgroup-scoped BPF-LSM test passed. Raw logs: https://github.com/Yousofalali/qat/blob/main/docs/LINUX_SANDBOX_EVIDENCE.md
 
 4/ EAT/CWT ingestion is real code now. `qat-attest` verifies COSE_Sign1 ES256/EdDSA tokens under a pinned key, checks RFC 9711 claims (nonce, measurement, dbgstat, time, subject_digest) and exports a self-contained binding. Aegis binds it to a 32-byte pre-execution challenge and fails closed before the child runs on mismatch.
 
@@ -26,9 +26,9 @@ QAT v3.0.0 is live: signed kernel-confinement evidence, real Linux Landlock+secc
 
 7/ VM/netns layer: `tools/qat-vm` boots pinned Alpine 3.20.9 under QEMU 11.2 (WHPX and TCG), proves guest `unshare -n` isolation (loopback works; external TCP/DNS fails), proves qcow2 overlay rollback, and signs a `qat-vm.receipt/1`. 25/25 self-test + 43 tests. Guest-side isolation; not a hostile-guest hardened VMM.
 
-8/ Independent reproduction: `repro/` re-implements Aegis/Sijill receipt checks, COSE_Sign1/EAT appraisal, passport Merkle/Ed25519 and VM receipt checks in Python. 170 checks: 166 passed, 0 failed, 4 Bulletproof-only checks intentionally delegated to browser/WASM, 17/17 tamper rejections, 30 verifier self-tests. https://github.com/Yousofalali/qat/blob/feat/ati-godlike/repro/README.md
+8/ Independent reproduction: `repro/` re-implements Aegis/Sijill receipt checks, COSE_Sign1/EAT appraisal, passport Merkle/Ed25519 and VM receipt checks in Python. 170 checks: 166 passed, 0 failed, 4 Bulletproof-only checks intentionally delegated to browser/WASM, 17/17 tamper rejections, 30 verifier self-tests. https://github.com/Yousofalali/qat/blob/main/repro/README.md
 
-9/ Also: 14 ATI suites, 392 assertions, 192 adversarial attacks, 0 failures. Fuzzed curve25519 AVX-512 advisory path disabled via serial backend override + narrow audit exception. Supply chain, diff and limits: https://github.com/Yousofalali/qat/pull/103
+9/ Also: 14 ATI suites, 392 assertions, 192 adversarial attacks, 0 failures. Supply chain: the curve25519 AVX-512 advisory path is disabled via the serial backend override + narrow audit exception. Supply chain, diff and limits: https://github.com/Yousofalali/qat/pull/103
 
 10/ What we do NOT claim: no external audit, no peer review, no customer, no standards adoption, no hardware TEE attestation, no arbitrary-policy ZK circuit, no production-ready hypervisor. Read the evidence, then try to break it. That is the point.
 
@@ -86,3 +86,15 @@ Topics to add on GitHub: `agent-security`, `mcp`, `proof-of-effect`, `agent-flig
 - Never imply hardware TEE attestation from pinned-key appraisal.
 - Never imply Bulletproofs are verified by the Python kit; the four ZK-only checks are browser/WASM.
 - Link the report and raw evidence; invite falsification.
+
+## Frontier context — organic attention to the labs solving containment
+
+Source-backed memo: [`docs/FRONTIER_SIGNALS_2027.md`](../FRONTIER_SIGNALS_2027.md). Use this framing **without @-mentions or implied endorsement**:
+
+> Frontier labs now agree: contain at the environment layer, not just the prompt. Anthropic's containment work, OpenAI's monitoring and independent-evaluation work, and NVIDIA's NOCA all point at the same missing proof: which boundary was actually active, and what effect actually happened? QAT v3.0.0 is an open research preview aimed at that gap — signed measured kernel evidence, pinned-key EAT/CWT execution binding, real Bulletproofs ZK predicates, a QEMU proof layer and an independent Python reproduction kit. Not audited; evidence and limits are public: https://yousofalali.github.io/qat/papers/qat-ati-2027.html
+
+Follow-up invitation:
+
+> If you work on agent containment, workload identity (WAG), confidential computing or attestation: QAT is built to be falsified. Forge a receipt, break the verifier, or make the Python, Rust and WASM implementations disagree. Commands and limits: https://github.com/Yousofalali/qat/releases/tag/v3.0.0
+
+Organic rules: cite primary work in context; never tag individual researchers or imply lab endorsement; never mass-post; one substantive thread plus one technical report beats engineered mentions. Ask one precise question: **what would it take for an offline proof-of-effect receipt to be admissible in your containment or evaluation stack?**

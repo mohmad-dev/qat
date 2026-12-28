@@ -46,7 +46,7 @@ Yousof works across low-level systems, Rust/C++/Python, deterministic policy, ev
 | Oracle: **47 checks**; Probe: **36 tests**; evidence engine: **56 tests**; CLI lib: **137 tests**; proxy-http: **5 end-to-end tests** | repo commands; reports |
 | Signed preview evidence bundle (rebuilt at `18a1faa`, 48 Aegis tests): **6/6 checks, 5/5 claims, gate PASS** at that commit, including strict authorization-binding verification; manifest SHA-256 `19ccf94a5d92…`; ephemeral demo key, self-consistent | `docs/release-evidence/aegis-preview/`; `docs/RELEASE_EVIDENCE.md` |
 | Four critical Windows red-team findings fixed; original exploits rerun and blocked | `research/08-aegis-redteam.md`; `research/08-aegis-redteam-remediation.md` |
-| Preview Windows binaries published on the fork with SHA-256 checksums; zip checksum verified after download | fork pre-release page |
+| Windows x64 release binaries with SHA-256 checksums; checksums verified after download | GitHub Releases page |
 | Research includes primary-source-graded Pliny/BT6/Fable 5 analysis | `research/11-pliny-liberation.md` |
 
 ## Visual assets

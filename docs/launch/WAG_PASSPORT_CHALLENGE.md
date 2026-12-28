@@ -75,7 +75,7 @@ A post-execution receipt is stronger when it **binds directly to the authorizati
 
 ## 4. Submission: how to answer
 
-**Via GitHub (preferred):** open an issue or a PR on the QAT repo (canonical `Yousofalali/qat`, or the preview fork) — **not** a DM/email with secrets. If the Aegis branch is not merged, link the branch/PR #83 and host your artifacts in a public repo or gist. No submission should include customer data, personal data, secrets, third-party target details or exploit payloads against live systems; use local fixtures and authorized environments only.
+**Via GitHub (preferred):** open an issue or a PR on the QAT repo (canonical `Yousofalali/qat`) — **not** a DM/email with secrets. Host your artifacts in a public repo or gist. No submission should include customer data, personal data, secrets, third-party target details or exploit payloads against live systems; use local fixtures and authorized environments only.
 
 **Minimum submission pack:**
 

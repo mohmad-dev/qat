@@ -19,7 +19,7 @@ submission, partner or lab contact).
 | [GTM.md](GTM.md) | Launch sequence, channel hooks, SEO/discovery checklist, objection handling and visibility guardrails |
 | [PRESS_KIT.md](PRESS_KIT.md) | Boilerplate, founder bio, verified facts, visual assets, story angles and do-not-print list |
 | [STEADYWORK.md](STEADYWORK.md) | STEADYWORK narrative, website copy, principles, engagement models and Aqaba positioning |
-| [RELEASE_NOTES_AEGIS_PREVIEW.md](RELEASE_NOTES_AEGIS_PREVIEW.md) | Preview release notes used for the fork pre-release |
+| [RELEASE_NOTES_AEGIS_PREVIEW.md](RELEASE_NOTES_AEGIS_PREVIEW.md) | Historical preview release notes (superseded by v3.0.0) |
 | [LAUNCH_MECHANICS.md](LAUNCH_MECHANICS.md) | Six-layer launch plan, honest scorecard, preflight gate, T-7→T+7 runbook, metrics, incidents and sources |
 | [SHOW_HN.md](SHOW_HN.md) | Show HN titles, first comment, objection replies and rules |
 | [X_THREAD.md](X_THREAD.md) | X thread, reply threads, Article alternative and alt text |

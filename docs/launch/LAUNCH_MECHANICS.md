@@ -699,7 +699,7 @@ If T0 = Tue 2027-01-05: T−7 = Tue 2026-12-29; T−3 = Sat 2027-01-02; T−1 = 
 
 | Surface | Who can act | Current state | Needed before T0 |
 |---|---|---|---|
-| Separate preview repository (historical) | Non-owner account | Branch pushed; preview release; earlier preview Pages; superseded by canonical `main`, v2.6.0 and canonical Pages | No longer used; canonical links point to `Yousofalali/qat` only |
+| Canonical repository | Maintainer | Feature branches merged; releases published from `main`; canonical Pages live | Canonical links point to `Yousofalali/qat` only |
 | Upstream `Yousofalali/qat` merge/settings/Pages/release/social preview | Owner (`Yousofalali`) only | **Not available from the current token** (`READ` on upstream) | Owner session; merge PR #83; settings; release; Pages; social preview UI |
 | Hacker News | Owner's HN account | **Not authorised/accessed; nothing submitted** | Owner account, 2FA, owner-written comment, availability 2–3h |
 | X / Twitter | Owner's account | **Not authorised/accessed; nothing posted** | Owner login; manual posting or native scheduler; media upload; alt text |

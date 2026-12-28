@@ -193,7 +193,7 @@ Adapt in your voice. Keep replies short, concede what is true, and point to the 
 
 **Mechanics**
 
-- Account: owner's HN account, one account, 2FA, established history — do not create a throwaway or a second account. If the account can't submit, do not use socks.
+- Account: use the maintainer's established HN account with 2FA and history — do not create a throwaway or a second account. If the account cannot submit, do not use proxies or socks.
 - Submit as a story with a URL; title begins with `Show HN`; the first comment is posted by the owner immediately after submission.
 - No vote request anywhere (not in the post, X, LinkedIn, email, Slack, Discord, group chats, or DMs). Do not share the HN link and ask people to "take a look" if the subtext is voting; do not coordinate comments. HN's anti-abuse software detects rings; penalties/ban are real.
 - No bots, no cross-account interaction, no buying votes/stars, no engagement pods.

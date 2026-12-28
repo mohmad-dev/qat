@@ -134,7 +134,7 @@
 
 ## 8. Current blockers (honest)
 
-- PR #83 is merged into `Yousofalali/qat` main at `d78ad1c`, the profile PR is merged, and canonical Pages are live. Remaining owner-gated items: repository settings, social preview upload, an upstream preview release (assets are on the fork), package/marketplace registries and launch posts.
+- PR #83 is merged into `Yousofalali/qat` main at `d78ad1c`, the profile PR is merged, and canonical Pages are live. Current distribution items — public package registries, external anchoring and launch posts — are tracked in [ROADMAP.md](../../ROADMAP.md).
 - First-impression feedback from Lekan Dennis is addressed in the repo (top-of-README quick start + `docs/assets/aegis/social-preview-1280x640.png`); the GitHub Settings → Social preview upload still needs the repository owner because GitHub exposes no API for it.
 - The canonical Pages URL is live (`https://yousofalali.github.io/qat/aegis.html`; `verify-receipt.html` is hosted there). `verify.steadywrk.app` still does not resolve; the fork Pages URL is retained only as a preview mirror.
 - The public Aegis spec and Lens copy are being reconciled with the post-red-team verifier semantics; label the branch as preview.
