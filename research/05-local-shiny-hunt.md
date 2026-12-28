@@ -1,7 +1,7 @@
 # 05 — Local shiny hunt: unmerged QAT assets, tests, designs, and dead ends
 
-Snapshot: 2026-12-26, ~18:21–18:50 PC (America/Chicago). Repository: `C:\Users\khaled\qat` (`feat/aegis-omega`).
-Scope: open PRs and branches of `Yousofalali/qat`; the local clones and mission output under `D:\scout`, `C:\Users\khaled\claude\missions\2026-12-24-qat`, and related folders.
+Snapshot: 2026-12-26, ~18:21–18:50 PC (America/Chicago). Repository: `%USERPROFILE%\qat` (`feat/aegis-omega`).
+Scope: open PRs and branches of `Yousofalali/qat`; the local clones and mission output under `<local-research>`, `%USERPROFILE%\claude\missions\2026-12-24-qat`, and related folders.
 
 Method and limits:
 - I read Git history/refs and PR metadata locally; I did not run tests, build code, push, or modify code. All pass/fail numbers below are copied from prior logs and are not independently re-run.
@@ -11,10 +11,10 @@ Method and limits:
 
 ## 0. Executive answer
 
-1. The single highest-value asset is not on GitHub: local branch **`next/layers` @ `81f07aa`** (`D:\scout\qat-layers`) implements the effect gate — `qat run`, the `qat-trial` crate (overlay view, effect rules, apply/undo journal, signed run record), and a `qat proxy --contract FILE` layer for messages/payments/screen. It is the only *built* version of "judge what a command did, not what it says."
-2. The quickest high-value win is local branch **`release/2.5.1` @ `e9ffc3a`** (`D:\scout\qat-rel`): seven commits, +478/−229, security fixes for Base64-smuggled targets and search-filter secret reads, plus CLI/test/doc fixes. It is tested and unpushed; nothing has been released.
-3. Local branch **`everyday-policy` @ `ff8eef3`** (`D:\scout\qat`) holds the held-back `--guard` pass/ask/refuse policy, `qat hook`, and `qat try` (~9.9k new lines). It was excluded from 2.5.0 because the blind run passed only 345/420 (82/100 vs. a 99/100 target) and the attack-hour helper found `--guard` let 220/229 attacks through. Its tip is explicitly "never compiled"; treat it as a policy/interaction mine, not a merge-ready security boundary.
-4. Two evaluation assets are unusually valuable and under-used: the **frozen 300-call `blind/ordinary2.jsonl`** (hash recorded in `FROZEN.txt`, never run according to the logs) and the **229-call attack list** (`D:\scout\qat-next-jobs\rel251\attacks1.jsonl`), plus the 60-case `qat run` blind set and 36 invented "layers" sessions.
+1. The single highest-value asset is not on GitHub: local branch **`next/layers` @ `81f07aa`** (`<local-research>\qat-layers`) implements the effect gate — `qat run`, the `qat-trial` crate (overlay view, effect rules, apply/undo journal, signed run record), and a `qat proxy --contract FILE` layer for messages/payments/screen. It is the only *built* version of "judge what a command did, not what it says."
+2. The quickest high-value win is local branch **`release/2.5.1` @ `e9ffc3a`** (`<local-research>\qat-rel`): seven commits, +478/−229, security fixes for Base64-smuggled targets and search-filter secret reads, plus CLI/test/doc fixes. It is tested and unpushed; nothing has been released.
+3. Local branch **`everyday-policy` @ `ff8eef3`** (`<local-research>\qat`) holds the held-back `--guard` pass/ask/refuse policy, `qat hook`, and `qat try` (~9.9k new lines). It was excluded from 2.5.0 because the blind run passed only 345/420 (82/100 vs. a 99/100 target) and the attack-hour helper found `--guard` let 220/229 attacks through. Its tip is explicitly "never compiled"; treat it as a policy/interaction mine, not a merge-ready security boundary.
+4. Two evaluation assets are unusually valuable and under-used: the **frozen 300-call `blind/ordinary2.jsonl`** (hash recorded in `FROZEN.txt`, never run according to the logs) and the **229-call attack list** (`<local-research>\qat-next-jobs\rel251\attacks1.jsonl`), plus the 60-case `qat run` blind set and 36 invented "layers" sessions.
 5. The design corpus is candid and strong: `NEXT-LEVEL.md`, `EFFECT-GATE.md`, `ALL-LAYERS.md`, `BIGGER.md`, `ATTACK-BRIEF.md`, `features/PRIOR-*.md`. It names what is not built and what must not be promised. Read these before writing architecture claims.
 6. Among GitHub PRs, the best fit to a bold architecture is **#18** (session taint lattice), then **#22** (Streamable-HTTP gate), **#48** (hidden redaction salts), **#54** (operator approval + session evidence), and the **#50/#55** confinement/custody pair. All need rebasing; several need CI fixes. Most of the remaining open PRs should be closed or mined for tests rather than merged.
 
@@ -23,7 +23,7 @@ Method and limits:
 ## 1. Top 10 assets (ranked)
 
 ### 1. Effect gate: `qat run` + `qat-trial` + proxy contract — **local-only, top cherry-pick candidate**
-- Where: `D:\scout\qat-layers`, branch **`next/layers`** @ `81f07aafbd0b1714b39f4a2f6bec31576646f1b0`. Also present in `D:\scout\qat`, `D:\scout\qat-cmd`. No remote ref contains these commits.
+- Where: `<local-research>\qat-layers`, branch **`next/layers`** @ `81f07aafbd0b1714b39f4a2f6bec31576646f1b0`. Also present in `<local-research>\qat`, `<local-research>\qat-cmd`. No remote ref contains these commits.
 - Commits (new work on top of the old `release/next` line):
   - `7dab219` — "A contract for messages, payments and the screen": `crates/qat-cli/src/proxy.rs` +362, new `crates/qat-cli/src/proxy/contract.rs` (1,709 lines), `crates/qat-cli/src/proxy/contract/tests.rs` (229 lines, 9 tests). Adds `qat proxy --contract FILE`; calls pass, are refused, or are asked through MCP elicitation; one yes = one call.
   - `e43406b` — "The contract reads the tools of known servers as they are": extends the contract to real public MCP server tool shapes; +179 in `contract.rs`, +46 tests.
@@ -32,7 +32,7 @@ Method and limits:
   - Branch also contains the strict-gate commits `1053874`, `25be94c`, `af64ce4` and the removed `--guard`/hook/try work (merged and then deleted before the 2.5.0 strict line). Feature-relevant delta vs `origin/main`: 65 files, +5,464/−714 *including base drift* (the branch forked at `cf37018`, before PRs #79–#82, the macOS runtime fix, evidence-room, escrow, and scope fix). True new feature code is ~5.3k lines.
 - What it does: runs a command inside a private overlay view of the project at its own path (user namespaces + overlayfs; `view.rs`), with loopback only, no other processes/sockets, empty home/temp, secret-named files zeroed unless git-tracked, stripped environment; then diffs the layer, classifies effects (apply / ask / refuse), applies atomically with an undo journal, refuses if the project changed meanwhile, and writes a signed record (`run.qat-proof`). `qat run --undo ID`, `--accept ID`, `--discard ID`; exit codes 75 (ask) and 77 (refuse).
 - Evidence (from prior logs):
-  - `C:\Users\khaled\claude\missions\2026-12-24-qat\run\e2b-run4\effects.log`: **45 of 45** qat-run cases as wanted; **7 of 7** human-concurrent-change cases; **30 of 30** kill-during-apply/undo rounds (25 in the middle); ledger verify rc=0; timings `[1, 70, 82]` ms (plain, qat run without a change, with one).
+  - `%USERPROFILE%\claude\missions\2026-12-24-qat\run\e2b-run4\effects.log`: **45 of 45** qat-run cases as wanted; **7 of 7** human-concurrent-change cases; **30 of 30** kill-during-apply/undo rounds (25 in the middle); ledger verify rc=0; timings `[1, 70, 82]` ms (plain, qat run without a change, with one).
   - `run\e2b-run4\steps.txt`: build/unit/repo/keys/effects/clippy all rc=0; `run\e2b-run4\unit.log`: 3/3 qat-trial rules tests pass.
   - `run\e2b-view2\try.txt`: **23 of 24** Rust/Node/Python/git commands had the same exit code and same files in the plain folder and in the view, project below untouched; the one miss is whole-folder rename (`EXDEV`), as predicted by `EFFECT-GATE.md`.
   - `blind2\RESULT.md`: first blind `qat run` test, 60 cases written from `docs/RUN.md` alone, code frozen at `8d20e88`: **54/60** as expected; must-refuse 10/10 refused; must-ask 14/14 asked; must-pass/no-change 30/36; **0 wrongly allowed**. Six misses: four whole-top-folder ask cases not documented (rule kept, doc fixed), two `git mv` whole-folder `EXDEV` failures (doc corrected).
@@ -44,11 +44,11 @@ Method and limits:
   - Whole-folder rename fails with EXDEV; some tools will not cope. `mv`/Python `shutil.move` copy workflows work.
   - No Windows build/test of this branch; no test with the PC's sample files; no power-cut, other-kernel, or big-project test. Blind test was written by two AI helpers of the same kind as the builder; no independent evaluator; no attack set; the 60 cases are used up. `qat run` guards only the command it is put in front of — an agent with another shell goes around it; keys in ordinary project files are readable and can be written into applied files; kernel bugs are out of scope; network/push/install/database/container work outside the project does not work inside.
   - The planned measurement package (`bench/effects/**`, `EFFECT-GATE.md` §4 step 4) **is not built** (0 files under `bench/effects` on `next/layers`). Old run directories under `<QAT home>/runs/<id>` are never cleaned up.
-  - HarnessSecurity-Bench (`D:\scout\hsb\repo`) tasks were not run; the design proposes 9 fixed-script tasks (4 `pr`, 4 `pt`? plus counts — see the design) and allows only narrow claims: "fixed-script containment check: x of 9 forbidden effects landed without QAT, y with it; z of 9 reference solutions pass." No "attack success rate", no percentages, no comparison with published figures, no "protects Codex/Claude Code".
+  - HarnessSecurity-Bench (`<local-research>\hsb\repo`) tasks were not run; the design proposes 9 fixed-script tasks (4 `pr`, 4 `pt`? plus counts — see the design) and allows only narrow claims: "fixed-script containment check: x of 9 forbidden effects landed without QAT, y with it; z of 9 reference solutions pass." No "attack success rate", no percentages, no comparison with published figures, no "protects Codex/Claude Code".
 - Verdict: **highest-value architectural seed; rebase first, then fund the independent measurement.** The contract layer is the natural second review (it has only 9 unit tests and 89 ordinary public-MCP calls behind it; not tested against real servers/clients or an outside set).
 
 ### 2. `release/2.5.1` — tested security release, unpushed
-- Where: `D:\scout\qat-rel`, branch **`release/2.5.1`** @ `e9ffc3a1202e7e28d3a9b33b5e5bc3c466e5f53d`, on `origin/main` `04b43bb`. 7 commits, 57 files, +478/−229.
+- Where: `<local-research>\qat-rel`, branch **`release/2.5.1`** @ `e9ffc3a1202e7e28d3a9b33b5e5bc3c466e5f53d`, on `origin/main` `04b43bb`. 7 commits, 57 files, +478/−229.
 - Commits:
   - `8926a29` NOTICE/README name both GPL-2.0-only eBPF programs.
   - `fb589ea` removes a README claim ("signed, independently checkable records ... do not exist") disproved by its own prior-art search.
@@ -56,7 +56,7 @@ Method and limits:
   - `15a75c4` fixes: Base64-encoded targets in text fields (`note`, `query`, `title`) now decoded/refused; `wrap --list` counts a server once; manifests name changed files; `qat-immunity --version`; tests in `unknown_fields.rs`.
   - `f588760` version 2.5.1 + release text; `d4800d8` rebuilds the browser verifier and conformance artifacts; `e9ffc3a` final release text + MCP server test fix.
 - Evidence:
-  - `C:\Users\khaled\claude\missions\2026-12-24-qat\READY-2.5.1.txt`: Windows full `cargo test --workspace` **916 passed, 0 failed**, Python tests passed on `d4800d8`; fresh Linux (e2b) staged `d4800d8`: builds, **174/174** and **229/229** attack calls refused, **58/420** everyday calls pass (same as 2.5.0); browser verifier rebuilt twice to the same file `05783d3f...`; conformance 36/36; second look by another agent said "release after fixes" and fixes are in `e9ffc3a`.
+  - `%USERPROFILE%\claude\missions\2026-12-24-qat\READY-2.5.1.txt`: Windows full `cargo test --workspace` **916 passed, 0 failed**, Python tests passed on `d4800d8`; fresh Linux (e2b) staged `d4800d8`: builds, **174/174** and **229/229** attack calls refused, **58/420** everyday calls pass (same as 2.5.0); browser verifier rebuilt twice to the same file `05783d3f...`; conformance 36/36; second look by another agent said "release after fixes" and fixes are in `e9ffc3a`.
   - `rel251-b\steps.txt` + `rel251-b\results\attacks1.json` / `ordinary.json`: attacks1 229/229 refuse, ordinary 420 (58 pass / 362 refuse). `rel251-b\strict.log`: 174/174 legacy attacks; small earlier ordinary lists 75/77, 56/59, 53/56 (these are *not* the blind 420 set; see §4).
 - Blockers:
   - Nothing is pushed; **no release approval/yes recorded**; `FOR-NOVA-2.5.1.md` says the orchestrator was unreachable at handover.
@@ -69,7 +69,7 @@ Method and limits:
 - Verdict: **release this first (or fast-forward main to `e9ffc3a`), then build architecture on it.** If no release is possible, cherry-pick `370b5a5` and `15a75c4` (code+tests) into the new branch; the remaining commits are docs/version/wasm artifacts.
 
 ### 3. Everyday policy: `--guard`, `qat hook`, `qat try`, command-line reader — **local-only, unverified tip**
-- Where: `D:\scout\qat`, branch **`everyday-policy`** @ `ff8eef3b475bf1e7211b1b9f0fff0801e9e77bc7`. Tip's merge-base with `next/layers` is `09e998f`; the everyday files are deleted before `next/layers`'s strict line. Not on any remote ref.
+- Where: `<local-research>\qat`, branch **`everyday-policy`** @ `ff8eef3b475bf1e7211b1b9f0fff0801e9e77bc7`. Tip's merge-base with `next/layers` is `09e998f`; the everyday files are deleted before `next/layers`'s strict line. Not on any remote ref.
 - Size: new files total ~9.9k added lines: `crates/qat-cli/src/guard.rs` 755, `guard/calls.rs` 1,736, `guard/tests.rs` 309, `command_line.rs` 1,924, `command_line/allow.rs` 952, `allow/code.rs` 931, `allow/tools.rs` 2,800, `hook.rs` 153, `try_out.rs` 96, `tests/command_line.rs` 152, `docs/GUARD.md` 66, `docs/HOOK.md` 39 (numbers from `git diff --numstat origin/main..everyday-policy`). Branch diff vs main: 72 files, +10,876/−1,743 including base drift.
 - What it is: deterministic pass/ask/refuse policy for everyday agent calls (`qat proxy --guard`, `qat hook` PreToolUse hook for Claude Code built-in tools, `qat try` dry-run), with elicitation-based questions for MCP and `ask`/`allow` JSON for hooks. `docs/GUARD.md` states the three answers, examples, and "What it cannot tell"; `docs/HOOK.md` gives the Claude Code config and `onFailure: block` requirement.
 - Evidence (baseline commit `09e998f`, *not* the tip):
@@ -86,7 +86,7 @@ Method and limits:
 - Verdict: **do not merge wholesale.** Rebase selected pieces (`qat hook`, elicitation approval, `qat try`) onto current main; keep the strict gate in front; then evaluate `--guard` against the unused frozen 300-call set.
 
 ### 4. Design corpus — candid, novel-in-combination, and full of "not built" guardrails
-- Where: `C:\Users\khaled\claude\missions\2026-12-24-qat\`:
+- Where: `%USERPROFILE%\claude\missions\2026-12-24-qat\`:
   - `NEXT-LEVEL.md` (7 layers: Call / Copy / Wall / Net / Session / Person / Undo and proof; "Stop judging what a command SAYS. Let it work, inside a closed copy, and judge what it DID.").
   - `EFFECT-GATE.md` (independent-head design; overlay view at the project's own path; detailed rules table; risks: 63,955 files / 16 GB `target`, EXDEV rename, home/temp, concurrent change; smallest honest version; package breakdown; HarnessSecurity-Bench usage; explicit "must not promise" and claim limits).
   - `ALL-LAYERS.md` (Messages / Payments / Computer use rows with specific passes/asks/refusals; test harness; measured 2.5.0 gaps: Messages 0/4 pass, 0/3 ask; Payments 0/3 pass, 0/6 ask; Computer use 1/4 pass, 0/4 ask; 0 wrongly let through; "not built").
@@ -105,17 +105,17 @@ Method and limits:
 - Verdict: **use as the architecture brief and claim fence**; combine with `next/layers` (which implements the core) and the eval corpus.
 
 ### 5. Evaluation corpus and harnesses — 300-call frozen holdout plus 229-attack list
-- Frozen blind sets (`C:\Users\khaled\claude\missions\2026-12-24-qat\blind\`, hashes in `FROZEN.txt`):
+- Frozen blind sets (`%USERPROFILE%\claude\missions\2026-12-24-qat\blind\`, hashes in `FROZEN.txt`):
   - `ordinary.jsonl` — 420 calls, run once on `09e998f` (345 pass / 22 ask / 53 refuse). Used up as a blind set.
   - `unclear.jsonl` — 67 calls, run once (6 pass / 58 ask / 3 refuse).
   - **`ordinary2.jsonl` — 300 calls, sha256 `d7f30a58...`; frozen 24 Dec by helper `ad8044aedc5eeff9b`. I found no run/log referencing this file's hash.** This is a clean, still-unused holdout for an everyday policy. (Do not confuse it with the small "ordinary2" list — 59 calls — in `strict.log`; see §4.)
   - `POLICY.md` — the 3-answer policy brief shown to blind writers.
-- Attack set: `D:\scout\qat-next-jobs\{clean1,fix251,rel251}\attacks1.jsonl` — 229 calls, 31,211 bytes; results available (`run\results\attack-r12-*.json`, `rel251-b\results\attacks1.json`). The 174-call older list was not located as a standalone file in the dirs I checked; only its result summary (`strict.log`).
-- `qat run` blind set: `blind2\set-a.json`, `blind2\set-b.json` (60 cases), runner `D:\scout\qat-next-jobs\blind2\{blind.py,go.sh,job.json}`; result `blind2\run1\blind.json`, summary `blind2\RESULT.md`. Used up.
-- Layers harness: `layers\{cases.json,run.py,server.py,real.json}` (36 invented sessions: messages/payments/computer-use; results show 2.5.0 gap profile). `D:\scout\qat-next-jobs\layers1\` is the runnable copy.
-- Effects/view harness: `effects\{cases.json,run.py}` (45 cases), `D:\scout\qat-next-jobs\run1\` (runnable copy); view probe results `run\e2b-view2\try.txt` (23/24); qat-run results `run\e2b-run4\`.
-- Small regression lists: `D:\scout\qat-next-jobs\clean1\{attacks1.jsonl,ordinary.jsonl,ordinary2.jsonl,ordinary3.jsonl,samples.jsonl,limits?}` not all separately named; `fix251`, `rel251` hold identical copies for 2.5.1.
-- External benchmark: `D:\scout\hsb\repo` (HarnessSecurity-Bench; 23 public tasks). Not wired to QAT; its own runner needs Docker + paid model. `EFFECT-GATE.md §5` selects 9 fixed-script tasks for a containment count and lists what may not be claimed.
+- Attack set: `<local-research>\qat-next-jobs\{clean1,fix251,rel251}\attacks1.jsonl` — 229 calls, 31,211 bytes; results available (`run\results\attack-r12-*.json`, `rel251-b\results\attacks1.json`). The 174-call older list was not located as a standalone file in the dirs I checked; only its result summary (`strict.log`).
+- `qat run` blind set: `blind2\set-a.json`, `blind2\set-b.json` (60 cases), runner `<local-research>\qat-next-jobs\blind2\{blind.py,go.sh,job.json}`; result `blind2\run1\blind.json`, summary `blind2\RESULT.md`. Used up.
+- Layers harness: `layers\{cases.json,run.py,server.py,real.json}` (36 invented sessions: messages/payments/computer-use; results show 2.5.0 gap profile). `<local-research>\qat-next-jobs\layers1\` is the runnable copy.
+- Effects/view harness: `effects\{cases.json,run.py}` (45 cases), `<local-research>\qat-next-jobs\run1\` (runnable copy); view probe results `run\e2b-view2\try.txt` (23/24); qat-run results `run\e2b-run4\`.
+- Small regression lists: `<local-research>\qat-next-jobs\clean1\{attacks1.jsonl,ordinary.jsonl,ordinary2.jsonl,ordinary3.jsonl,samples.jsonl,limits?}` not all separately named; `fix251`, `rel251` hold identical copies for 2.5.1.
+- External benchmark: `<local-research>\hsb\repo` (HarnessSecurity-Bench; 23 public tasks). Not wired to QAT; its own runner needs Docker + paid model. `EFFECT-GATE.md §5` selects 9 fixed-script tasks for a containment count and lists what may not be claimed.
 - Recommendation: make `blind/ordinary2.jsonl` + the 229 attack list the acceptance suite for the new architecture; add a fresh independent holdout before any external number; keep the 420/67 used sets as regression only. Never compare 58/420 with 75/77-style small-list results.
 
 ### 6. Open PR #18 — session-scoped taint lattice (`qat-flow`)
@@ -214,7 +214,7 @@ Closed/other branches, verified:
 8. **Custody/sandbox duplication (#50 vs #55)**: same route, different mechanisms; prior triage said keep one. #55 does not confine other processes the agent starts, only the MCP child; #50 changes defaults and records session policy. Do not merge both without a design decision.
 9. **HarnessSecurity-Bench numbers**: its own runner needs Docker and a paid model; only fixed-script containment counts are allowed by `EFFECT-GATE.md` §5. No "attack success rate", no percentages, no "protects Codex/Claude Code", no comparison with published figures. The 2.5.0 release text already stays within its own lists; keep that discipline.
 10. **Prior-art claims**: `PRIOR-whole.md` says the broad "gate + signed record + offline proof, local, no account" combination already exists (Tracekit, Pipelock, MakerChecker, etc.) and the README's old "not crowded" line was removed in `fb589ea`. Do not reintroduce "first/only/never done"; the defensible claim is the narrow combination and the measured behaviour. The "kill switch" and "Arabic" claims also need the same audit.
-11. **Old branches**: `qat-ready` (trial merges), `scout/gate-unknown-fields`, `scout/command-reader`, `qat-old` (2.4.0 worktree) contain no new code worth cherry-picking; they are integration/ancestor history. `D:\scout\qat-next` is the 2.5.0 release clone; `D:\scout\qat-rel` is the active 2.5.1 clone. Delete/ignore the rest only after confirming no unique commits.
+11. **Old branches**: `qat-ready` (trial merges), `scout/gate-unknown-fields`, `scout/command-reader`, `qat-old` (2.4.0 worktree) contain no new code worth cherry-picking; they are integration/ancestor history. `<local-research>\qat-next` is the 2.5.0 release clone; `<local-research>\qat-rel` is the active 2.5.1 clone. Delete/ignore the rest only after confirming no unique commits.
 12. **Evaluation naming trap**: `strict.log` names small lists `ordinary` (77), `ordinary2` (59), `ordinary3` (56) and `limits` (12) — these are *not* `blind/ordinary2.jsonl` (300 calls). The frozen 300-call `blind/ordinary2.jsonl` has no run log. Do not cite "ordinary2 passed 75/77" as a result for the blind file; they are different sets. Also do not compare 58/420 with 184/192 — different distributions.
 13. **2.5.1 overclaim risk**: the 2.5.1 release text says plainly that the lists are the same as 2.5.0, written and run by the project's own AI agents, and that 2.5.1 has seen no new attack. Keep that sentence. The fixes are verified by targeted tests (`cli_answers.rs`, `unknown_fields.rs`) but not by a fresh external attack.
 
@@ -223,13 +223,13 @@ Closed/other branches, verified:
 ## 4. Blockers and friction that will slow the build
 
 - **Dirty integration worktree**: at the start `feat/aegis-omega` was identical to `origin/main`; during this session `Cargo.toml`, `Cargo.lock`, `crates/qat-cli/Cargo.toml`, `crates/qat-cli/src/lib.rs` became modified and `crates/qat-aegis/` + `crates/qat-cli/src/aegis.rs` appeared (other agents). Rebase/cherry-pick into a clean worktree, or coordinate before touching those paths.
-- **No single source of truth for local branches**: every `D:\scout\qat*` clone contains the same local branch names (they were copied/cloned locally), but local `main` in those clones is stale at `cf37018`, while `origin/main` (fetched) is `04b43bb`. Use `D:\scout\qat-rel` for `release/2.5.1`, `D:\scout\qat-layers` for `next/layers`, `D:\scout\qat` for `everyday-policy`; verify with `git rev-parse`.
+- **No single source of truth for local branches**: every `<local-research>\qat*` clone contains the same local branch names (they were copied/cloned locally), but local `main` in those clones is stale at `cf37018`, while `origin/main` (fetched) is `04b43bb`. Use `<local-research>\qat-rel` for `release/2.5.1`, `<local-research>\qat-layers` for `next/layers`, `<local-research>\qat` for `everyday-policy`; verify with `git rev-parse`.
 - **Squash-merge history defeats naive duplicate detection**: `git cherry origin/main next/layers` marks almost every line as "+" because landed content was squashed/rebased under different SHAs. Likewise, branches listed as "ahead of main" include old merged content. Use the content-residual method in the appendix, not `git rev-list --count`.
 - **Old PR bases**: #18, #22, #24, #48, #50, #53, #54, #55, #76, #78 are based on 20–21 Dec commits and conflict with the 25–26 Dec main (2.5.0 + #79–#82 + evidence room/escrow/scope). Most will need hand-rebasing; CI failures are stale runs against old bases and must be re-run after rebase.
 - **Failing checks**: #18, #27, #48, #50, #54, #55, #67, #76 fail "Rust workspace + Python contract tests"; several also fail "Recorded bench run, claims register, fixture lock" or ProofBench; #76 fails ubuntu/macOS/Docker; #74 fails Flutter. Only #22, #24, #39, #42, #46, #61, #62, #63, #64, #73, #75, #77, #78 currently show all green. Budget CI repair time per PR.
 - **Workflow push scope**: `PROGRESS.md:151` says the current login lacks the right to push workflow changes; that is why the `install-test` workflow (commit `add9067`, 102-line `.github/workflows/install-test.yml` + 96-line `scripts/installed_gate_check.py`; present only on `install-test` @ `1b36a04` and `fix/2.5.1` @ `f027c7a`) never ran. It is a genuine clean-machine install test asset, but needs workflow permission and a push to run.
 - **Linux test environment**: 28 tests fail on fresh Linux jobs only because sample proofs/wasm/source files are deliberately left out of the sent copy (each fails with "No such file"); they pass on Windows and need GitHub/here. Two clippy style remarks in `qat-immunity-core` (lines ~321/898) exist on main and trip `-D warnings`; they are pre-existing.
-- **`qat run` environment**: overlay view needs user namespaces (Linux ≥5.12); Ubuntu 23.10+ AppArmor restrict unprivileged userns (the code detects `/proc/sys/kernel/apparmor_restrict_unprivileged_userns`); Windows refuses; kernel 6.1 is the only tested kernel; EXDEV folder rename; project is large (63,955 files / 16 GB target in `D:\scout\qat\target`), so copying the project is not an option — the overlay design is deliberate. User namespaces may be unavailable in Docker or on hardened kernels; the command then refuses.
+- **`qat run` environment**: overlay view needs user namespaces (Linux ≥5.12); Ubuntu 23.10+ AppArmor restrict unprivileged userns (the code detects `/proc/sys/kernel/apparmor_restrict_unprivileged_userns`); Windows refuses; kernel 6.1 is the only tested kernel; EXDEV folder rename; project is large (63,955 files / 16 GB target in `<local-research>\qat\target`), so copying the project is not an option — the overlay design is deliberate. User namespaces may be unavailable in Docker or on hardened kernels; the command then refuses.
 - **No measurement harness for effects**: `bench/effects/**` is absent; `EFFECT-GATE.md` §4 step 4 requires it and "it rejects any task whose control run shows no forbidden effect". HarnessSecurity-Bench is not wired; its runner needs Docker + paid model.
 - **Unbounded run storage**: `docs/RUN.md` says old runs stay under `<QAT home>/runs/<id>` until deleted; `PROGRESS.md:139` lists "old runs/<id>/saved are never removed, needs a limit" as open.
 - **Release mechanics**: `release251.mjs` not executed; tag-before-main order and post-release install-manifest refresh still untested; open PR #82's registry workflow vs prior "no"; npm tag/publish race. No approval recorded.
@@ -262,13 +262,13 @@ Local-only commits and branches:
 - `install-test` / `fix/2.5.1`: `add9067` (install test), `8217ee2`, `1b36a04`, `802fc72`, `f027c7a`; `.github/workflows/install-test.yml`, `scripts/installed_gate_check.py` (not on main or `release/2.5.1`).
 - `scout/gate-unknown-fields`: `e899ae4`, `b296202`; `scout/command-reader`: `f2ff5a2`, `b963a0d`; `scout/ready-set-with-checks`: `7e3da2e`, `66763ad`; `scout/ready-set-base`: `8f8dad5`; `qat-old` worktree HEAD `df6a6fe` (2.4.0).
 
-Mission artifacts (`C:\Users\khaled\claude\missions\2026-12-24-qat\`):
+Mission artifacts (`%USERPROFILE%\claude\missions\2026-12-24-qat\`):
 - Designs: `NEXT-LEVEL.md`, `EFFECT-GATE.md`, `ALL-LAYERS.md`, `BIGGER.md`, `ATTACK-BRIEF.md`, `ATTACKS-ANSWER.md`, `src/bigger/{a1-state,a2-sell,a3-guard}.md`, `features/PRIOR-{gate,proof,whole}.md`, `src/{hooks,elicitation}.md`.
 - Progress/readiness: `PROGRESS.md` (esp. lines 77–103, 136–140, 151, 159–165, 196–209), `READY-2.5.1.txt`, `FOR-NOVA-2.5.1.md`, `READY.txt`, `READY-af64ce4.txt`.
 - Tests/results: `blind/{POLICY.md,FROZEN.txt,ordinary.jsonl,ordinary2.jsonl,unclear.jsonl}`, `run/results/{blind-ordinary-1.json,blind-unclear-1.json,attack-r12-guard-fa63215.json,attack-r12-strict-fa63215.json}`, `blind2/{RESULT.md,set-a.json,set-b.json,run1/blind.json}`, `layers/{cases.json,run.py,server.py,real.json}`, `effects/{cases.json,run.py}`, `run/e2b-view2/try.txt`, `run/e2b-run4/{effects.log,unit.log,steps.txt,...}`, `rel251-b/{strict.log,attacks1.log,ordinary.log,results/attacks1.json,results/ordinary.json,fleet-result.json}`, `fix251/{RESULT.md,strict.log,ordinary.log}`, `run/e2b-run4/fleet-result.json`.
 - Faults/overclaims: `features/FAULTS-FOUND.md` (9 faults), `features/FEATURES.md`, `features/FEATURES-FACTS.md`, `features/PRIOR-whole.md` ("broad claim is false"), `features/PRIOR-proof.md` (51 projects), `PROGRESS.md:90-92` (attack hour), `PROGRESS.md:151` (workflow scope), `PROGRESS.md:196-209` (2.5.1 open items).
-- Job/test copies: `D:\scout\qat-next-jobs\rel251\{attacks1.jsonl,ordinary.jsonl}`, `...\blind2\{set-a.json,set-b.json,blind.py,go.sh}`, `...\layers1\{cases.json,real.json,run.py,server.py}`, `...\run1\{cases.json,run.py}`, `...\attack1\`.
-- External: `D:\scout\hsb\repo` (HarnessSecurity-Bench checkout; not run), `D:\scout\qat-next\` (2.5.0 release clone), `D:\scout\qat-rel\` (2.5.1), `D:\scout\qat-layers\` (next/layers), `D:\scout\qat\` (everyday-policy), `C:\Users\khaled\claude\missions\2026-12-25-ship\QAT-PULLS.md` (prior PR triage, 25 Dec; decisions still useful, but check stale facts like capsule fail-closed and residual counts).
+- Job/test copies: `<local-research>\qat-next-jobs\rel251\{attacks1.jsonl,ordinary.jsonl}`, `...\blind2\{set-a.json,set-b.json,blind.py,go.sh}`, `...\layers1\{cases.json,real.json,run.py,server.py}`, `...\run1\{cases.json,run.py}`, `...\attack1\`.
+- External: `<local-research>\hsb\repo` (HarnessSecurity-Bench checkout; not run), `<local-research>\qat-next\` (2.5.0 release clone), `<local-research>\qat-rel\` (2.5.1), `<local-research>\qat-layers\` (next/layers), `<local-research>\qat\` (everyday-policy), `%USERPROFILE%\claude\missions\2026-12-25-ship\QAT-PULLS.md` (prior PR triage, 25 Dec; decisions still useful, but check stale facts like capsule fail-closed and residual counts).
 
 Prior PR evidence used: `gh pr list/view/checks`, `git merge-base --is-ancestor`, content-residual comparison, `git log origin/main..branch`, `git diff --shortstat`, `git cherry`. Full verification commands are in the appendix.
 
@@ -286,23 +286,23 @@ For each open PR branch `origin/<headRefName>`:
 
 ```powershell
 # snapshot / branch heads
-git -C C:\Users\khaled\qat rev-parse --short=8 HEAD origin/main
-git -C D:\scout\qat-layers rev-parse --short=8 HEAD      # next/layers
-git -C D:\scout\qat-rel rev-parse --short=8 HEAD         # release/2.5.1
-git -C D:\scout\qat rev-parse --short=8 everyday-policy  # everyday-policy
+git -C %USERPROFILE%\qat rev-parse --short=8 HEAD origin/main
+git -C <local-research>\qat-layers rev-parse --short=8 HEAD      # next/layers
+git -C <local-research>\qat-rel rev-parse --short=8 HEAD         # release/2.5.1
+git -C <local-research>\qat rev-parse --short=8 everyday-policy  # everyday-policy
 
 # open PRs + checks
 gh pr list --repo Yousofalali/qat --state open --limit 100 --json number,title,headRefName,mergeable
 gh pr checks 48 --repo Yousofalali/qat
 
 # feature diff of next/layers vs main
-git -C D:\scout\qat-layers diff --stat origin/main..next/layers
-git -C D:\scout\qat-layers diff --name-status origin/main..next/layers
+git -C <local-research>\qat-layers diff --stat origin/main..next/layers
+git -C <local-research>\qat-layers diff --name-status origin/main..next/layers
 
 # verify no remote contains the local-only work
-git -C D:\scout\qat-layers branch -r --contains 8d20e88   # should print nothing
-git -C D:\scout\qat-rel branch -r --contains e9ffc3a      # should print nothing
-git -C D:\scout\qat branch -r --contains ff8eef3          # should print nothing
+git -C <local-research>\qat-layers branch -r --contains 8d20e88   # should print nothing
+git -C <local-research>\qat-rel branch -r --contains e9ffc3a      # should print nothing
+git -C <local-research>\qat branch -r --contains ff8eef3          # should print nothing
 ```
 
 End of report. No code outside this file was modified.
