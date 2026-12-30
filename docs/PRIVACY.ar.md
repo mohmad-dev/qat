@@ -30,6 +30,8 @@
 
 ## 2. الأوامر
 
+<div dir="ltr">
+
 ```text
 qat proof redact --proof <IN.qat-proof> --out <OUT.redacted.json>
                  [--fields <SELECTOR>[,<SELECTOR>...]]...
@@ -39,6 +41,8 @@ qat proof verify-redacted <OUT.redacted.json>
                  [--original <IN.qat-proof>]
                  [--public-key <LEDGER_HEX>]
 ```
+
+</div>
 
 * يتحقق `redact` أولًا من الإثبات المدخل من أوله إلى آخره. الأصلي غير الصالح
   يُرفض ولا يُكتب شيء. ثم يكتب الإسقاط ويطبع ملخص JSON (الأعداد، ورأس/مفتاح/
@@ -56,16 +60,16 @@ qat proof verify-redacted <OUT.redacted.json>
 
 | الصيغة | مثال | المعنى |
 |---|---|---|
-| مؤشر JSON وفق RFC 6901 | `/snapshot/records/0/node/label` | تلك القيمة بالضبط (استخدمه للمفاتيح التي تحتوي `.`). |
+| مؤشر JSON وفق RFC 6901 | <code dir="ltr">/snapshot/records/0/node/label</code> | تلك القيمة بالضبط (استخدمه للمفاتيح التي تحتوي `.`). |
 | مسار منقّط | `snapshot.records.0.node.label` | القيمة نفسها؛ `.` تفصل مفاتيح الكائنات وفهارس المصفوفات. |
-| اسم مفتاح كائن مجرد | `label`، `command` | **كل** عضو كائن بهذا المفتاح على أي عمق؛ تُسلَّم القيمة المطابقة كاملة في الالتزام. |
+| اسم مفتاح كائن مجرد | `label`، `command` | **كل** عضو كائن بهذا المفتاح على أي عمق؛ ويُحسب على القيمة المطابقة كلها التزام واحد. |
 
 ما الذي يُنقّح:
 
 * تُستبدل القيم المختارة في شجرة `projection` بـ
   `{"$qat_redacted": "<commitment>"}`.
-* الحاوية المختارة (مثل `snapshot.records.0.node.attributes`) تُسلَّم كقيمة
-  **واحدة**؛ بنيتها الداخلية لا تُسلَّم منفصلة.
+* الحاوية المختارة (مثل `snapshot.records.0.node.attributes`) يُحسب لها التزام
+  **واحد**، ولا يُحسب لما في داخلها التزام منفصل.
 * **النسخ المرآوية تُنقّح معًا.** يكرر Sijill حمولة كل عقدة/حافة في
   `snapshot.records[*].node|edge` وفي `snapshot.nodes|edges[id]`. اختيار أي
   نسخة يضيف المسار المكافئ في الأخرى (يظهر كلاهما في البيان). اختيار
@@ -90,12 +94,16 @@ qat proof verify-redacted <OUT.redacted.json>
 يحمل كل مستند `notice` الثابت و`recipe` الثابتة (يتحقق منها المدقق) ومخطط
 الالتزام الثابت هذا:
 
+<div dir="ltr">
+
 ```text
 salt        = 32 random bytes from the OS RNG (OsRng), lowercase hex (64 chars)
 descriptor  = canonical_json({"path": <JSON Pointer>, "value": <original JSON value>})
 commitment  = hex( BLAKE3( "qat.redacted-proof/v1/field" || 0x00 || salt[32]
                            || 0x00 || descriptor_utf8 ) )
 ```
+
+</div>
 
 `canonical_json` هي JSON مضغوطة بترميز UTF-8 مع مفاتيح كائنات مرتبة حسب نقطة
 الرمز (code point) وأرقام يعرضها `serde_json` — الصيغة القياسية نفسها التي
@@ -184,7 +192,7 @@ JSON (بما فيها نوعها)، فلا يمكن نقل التزام إلى �
 المنقّح أو الالتزامات جاءت من أي إثبات موقّع؛ لذلك النتيجة `rejected`.
 
 **الحداثة والاكتمال والهوية** تحمل الحدود نفسها في `qat proof verify`:
-لقطة موقّعة صالحة ليست دليلًا أن شيئًا لم يُحذف، والهوية تتطلب تثبيت مفتاح
+لقطة موقّعة صالحة ليست دليلًا على أن شيئًا لم يُغفَل، والهوية تتطلب تثبيت مفتاح
 الدفتر خارج النطاق (out of band).
 
 ---
@@ -238,7 +246,7 @@ JSON (بما فيها نوعها)، فلا يمكن نقل التزام إلى �
     `TPM Present` و`TPM Ready` و`Is Initialized` و`Ready For Storage`
     و`Ready For Attestation` و`TpmEnabled`/`TpmActivated` وحقولًا ذات صلة.
     إن كان ذلك غير حاسم أو أبلغ `present` دون إشارة جاهزية، يجرّب أيضًا
-    PowerShell `Get-Tpm` (مهلة 4 ثوانٍ؛ يتطلب عادة صدفة مرتفعة الصلاحية).
+    PowerShell `Get-Tpm` (مهلة 4 ثوانٍ؛ يتطلب عادة نافذة أوامر بصلاحيات المسؤول).
   * `ready` تتطلب إشارة جاهزية صريحة (مثل `TPM Present: True` مع
     `Ready For Attestation: True` / `Is Initialized: True` / `TpmReady:
     True`)؛ `present` تعني حاضرًا لكن جاهزيته غير مؤكدة؛ `absent` تعني أن
@@ -248,7 +256,7 @@ JSON (بما فيها نوعها)، فلا يمكن نقل التزام إلى �
     الفائز (لا إعادة صياغة)، وتسجل `sources` أداة كل مجس ورمز خروجه ومهلته
     وعدد حقوله المحللة.
 * `signing_key`: **`software-ed25519 (not hardware-bound)`**. يحمّل
-  `qat-ledger` بذرة Ed25519 من ملف مفتاح JSON عادي تحت منزل QAT
+  `qat-ledger` بذرة Ed25519 من ملف مفتاح JSON عادي تحت مجلد QAT الرئيسي
   (`keys/ledger.ed25519`، أو مسار التوافق الشقيق الموثق) أو يستخدم مفتاحًا
   مؤقتًا في الذاكرة. على Unix يُنشأ الملف `0600` ويُرفض عند التحميل مفتاح
   متاح للمجموعة أو للآخرين. إنه **ليس** منشأً في TPM أو مقبض مفتاح CNG أو
@@ -259,7 +267,7 @@ JSON (بما فيها نوعها)، فلا يمكن نقل التزام إلى �
   أي مفتاح كمربوط عتاديًا. يُبلغ Doctor بذلك صراحةً في كل تشغيل.
 * `windows_key_store` (Windows فقط): ما إذا كان موفر تخزين مفاتيح منصة CNG
   (`Microsoft Platform Crypto Provider`) والموفر البرمجي مسجلين (من قائمة
-  موفري السجل)، وما إذا كان DPAPI بنطاق المستخدم يكمل رحلة حماية/فك حماية
+  موفري سجل Windows (registry))، وما إذا كان DPAPI بنطاق المستخدم يكمل رحلة حماية/فك حماية
   تجريبية. هذه **قدرات جهاز، لا تصديق**، ومفتاح التوقيع لا يستخدمها.
 
 مفاتيح JSON (`qat doctor --json`): `tpm` في الأعلى (سلسلة حالة) و
@@ -278,6 +286,8 @@ JSON (بما فيها نوعها)، فلا يمكن نقل التزام إلى �
 
 ## 7. مرجع سريع
 
+<div dir="ltr">
+
 ```text
 # Redact one field and its node-index mirror; reveal nothing.
 qat proof redact --proof session.qat-proof --out session.redacted.json \
@@ -294,6 +304,8 @@ qat proof verify-redacted session.open.json --original session.qat-proof \
 # Without the original or the pinned key: rejected, exit 1.
 qat proof verify-redacted session.open.json
 ```
+
+</div>
 
 انظر أيضًا: [QAT_PROOF_SPEC.md](QAT_PROOF_SPEC.md) لصيغة Sijill،
 و[ZK_STATUS.md](ZK_STATUS.md) لإيصالات الامتثال المنفصلة القائمة على
